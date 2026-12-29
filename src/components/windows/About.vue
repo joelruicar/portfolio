@@ -74,7 +74,7 @@ const formattedBioHtml = computed(() => {
     if (/^\[.+\]$/.test(line.trim())) {
       if (/^\[(PERFIL|PROFILE|PROFIL)\]$/i.test(line.trim())) {
         output.push(
-          `<span class="bio-section-title">${escaped}</span><div class="bio-profile-photo-card"><img src="/me.jpeg" alt="Joel Ruiz" class="bio-profile-photo" /></div>`
+          `<span class="bio-section-title">${escaped}</span><div class="bio-profile-photo-card"><img src="/me.webp" alt="Joel Ruiz" width="420" height="550" fetchpriority="high" class="bio-profile-photo" /></div>`
         )
         return
       }

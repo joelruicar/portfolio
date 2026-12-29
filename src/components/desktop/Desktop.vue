@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, type Component } from 'vue'
+import {
+  ref,
+  computed,
+  onMounted,
+  defineAsyncComponent,
+  type Component,
+} from 'vue'
 
 import Taskbar from '../Taskbar.vue'
 import DesktopIcon from './DesktopIcon.vue'
 import WindowFrame from '../windows/Frame.vue'
-import About from '../windows/About.vue'
-import Contact from '../windows/Experience.vue'
-import Projects from '../windows/Projects.vue'
-import Minesweeper from '../windows/Minesweeper.vue'
-import CMD from '../windows/CMD.vue'
-import Skills from '../windows/Skills.vue'
 import wordpadIcon from '../../assets/wordpad.ico'
 import contactIcon from '../../assets/contact.ico'
 import directoryIcon from '../../assets/directory.ico'
@@ -24,12 +24,12 @@ const { messages } = useI18n()
 const windows = useWindowsStore()
 
 const windowComponents: Record<OsWindow['folder'], Component> = {
-  about: About,
-  contact: Contact,
-  projects: Projects,
-  minesweeper: Minesweeper,
-  run: CMD,
-  skills: Skills,
+  about: defineAsyncComponent(() => import('../windows/About.vue')),
+  contact: defineAsyncComponent(() => import('../windows/Experience.vue')),
+  projects: defineAsyncComponent(() => import('../windows/Projects.vue')),
+  minesweeper: defineAsyncComponent(() => import('../windows/Minesweeper.vue')),
+  run: defineAsyncComponent(() => import('../windows/CMD.vue')),
+  skills: defineAsyncComponent(() => import('../windows/Skills.vue')),
 }
 
 const icons = ref<
