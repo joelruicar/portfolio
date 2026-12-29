@@ -53,10 +53,18 @@ function updateDocumentMetadata(nextLocale: Locale) {
   document.documentElement.lang = nextLocale
   document.title = metadata.title
 
-  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-  const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]')
-  const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
-  const ogLocale = document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')
+  const description = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]'
+  )
+  const ogTitle = document.querySelector<HTMLMetaElement>(
+    'meta[property="og:title"]'
+  )
+  const ogDescription = document.querySelector<HTMLMetaElement>(
+    'meta[property="og:description"]'
+  )
+  const ogLocale = document.querySelector<HTMLMetaElement>(
+    'meta[property="og:locale"]'
+  )
 
   description?.setAttribute('content', metadata.description)
   ogTitle?.setAttribute('content', metadata.title)

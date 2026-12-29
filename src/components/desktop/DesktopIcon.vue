@@ -37,7 +37,12 @@ function onPointerDown(event: PointerEvent) {
 function onPointerMove(event: PointerEvent) {
   if (!dragging.value) return
 
-  if (Math.hypot(event.clientX - startPointer.value.x, event.clientY - startPointer.value.y) > 3) {
+  if (
+    Math.hypot(
+      event.clientX - startPointer.value.x,
+      event.clientY - startPointer.value.y
+    ) > 3
+  ) {
     moved.value = true
   }
 
@@ -79,7 +84,12 @@ function onPointerUp(event: PointerEvent) {
     @keydown.space.prevent="emit('open')"
   >
     <img
-      v-if="icon.includes('.ico') || icon.includes('.png') || icon.includes('.svg') || icon.startsWith('data:')"
+      v-if="
+        icon.includes('.ico') ||
+        icon.includes('.png') ||
+        icon.includes('.svg') ||
+        icon.startsWith('data:')
+      "
       class="icon"
       :src="icon"
       alt=""

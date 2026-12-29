@@ -11,11 +11,13 @@ const emit = defineEmits<{
 const { messages } = useI18n()
 
 const menuItems = [
-  { key: 'linked', icon: linkedIcon, href: 'https://www.linkedin.com/in/joel-ruiz-carrillo-bbab68240/' },
+  {
+    key: 'linked',
+    icon: linkedIcon,
+    href: 'https://www.linkedin.com/in/joel-ruiz-carrillo-bbab68240/',
+  },
   { key: 'git', icon: gitIcon, href: 'https://github.com/joelruicar' },
 ] as const
-
-
 </script>
 
 <template>
@@ -37,7 +39,7 @@ const menuItems = [
         :type="item.href ? undefined : 'button'"
       >
         <img :src="item.icon" :alt="messages.startMenu[item.key]" />
-        <span>{{messages.startMenu[item.key] }}</span>
+        <span>{{ messages.startMenu[item.key] }}</span>
       </component>
     </div>
   </div>
@@ -116,5 +118,4 @@ const menuItems = [
   flex: 0 0 24px;
   image-rendering: pixelated;
 }
-
 </style>

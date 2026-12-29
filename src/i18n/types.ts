@@ -1,4 +1,3 @@
-
 export type Locale = (typeof locales)[number]
 
 export type PaintToolKey =

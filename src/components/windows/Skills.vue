@@ -38,7 +38,9 @@ const secondaryColor = ref('#ffffff') // Right click (Background)
 
 // Tool Modifiers
 const brushSize = ref(4)
-const brushShape = ref<'round' | 'square' | 'slash_left' | 'slash_right'>('round')
+const brushShape = ref<'round' | 'square' | 'slash_left' | 'slash_right'>(
+  'round'
+)
 const eraserSize = ref(8)
 const airbrushRadius = ref(12)
 const lineWidth = ref(2)
@@ -120,11 +122,35 @@ const selection = ref<SelectionData>({
 // 28 Classic Windows Paint Colors
 const paletteColors: string[] = [
   // Row 1
-  '#000000', '#808080', '#800000', '#808000', '#008000', '#008080', '#000080',
-  '#800080', '#808040', '#004040', '#0080ff', '#004080', '#8000ff', '#804000',
+  '#000000',
+  '#808080',
+  '#800000',
+  '#808000',
+  '#008000',
+  '#008080',
+  '#000080',
+  '#800080',
+  '#808040',
+  '#004040',
+  '#0080ff',
+  '#004080',
+  '#8000ff',
+  '#804000',
   // Row 2
-  '#ffffff', '#c0c0c0', '#ff0000', '#ffff00', '#00ff00', '#00ffff', '#0000ff',
-  '#ff00ff', '#ffff80', '#00ff80', '#80ffff', '#8080ff', '#ff0080', '#ff8040',
+  '#ffffff',
+  '#c0c0c0',
+  '#ff0000',
+  '#ffff00',
+  '#00ff00',
+  '#00ffff',
+  '#0000ff',
+  '#ff00ff',
+  '#ffff80',
+  '#00ff80',
+  '#80ffff',
+  '#8080ff',
+  '#ff0080',
+  '#ff8040',
 ]
 
 const currentStatus = computed(() => {
@@ -148,7 +174,12 @@ function updateCanvasSize() {
     let prevData: ImageData | null = null
 
     if (hasUserDrawn && mainCtx.value && mainCanvas.value) {
-      prevData = mainCtx.value.getImageData(0, 0, mainCanvas.value.width, mainCanvas.value.height)
+      prevData = mainCtx.value.getImageData(
+        0,
+        0,
+        mainCanvas.value.width,
+        mainCanvas.value.height
+      )
     }
 
     canvasWidth.value = targetW
@@ -168,7 +199,10 @@ function updateCanvasSize() {
   }
 }
 
-function getCanvasCoords(e: PointerEvent | MouseEvent): { x: number; y: number } {
+function getCanvasCoords(e: PointerEvent | MouseEvent): {
+  x: number
+  y: number
+} {
   if (!mainCanvas.value) return { x: 0, y: 0 }
   const rect = mainCanvas.value.getBoundingClientRect()
   const scaleX = mainCanvas.value.width / rect.width
@@ -182,7 +216,12 @@ function getCanvasCoords(e: PointerEvent | MouseEvent): { x: number; y: number }
 // History Management
 function pushHistory() {
   if (!mainCtx.value || !mainCanvas.value) return
-  const imgData = mainCtx.value.getImageData(0, 0, mainCanvas.value.width, mainCanvas.value.height)
+  const imgData = mainCtx.value.getImageData(
+    0,
+    0,
+    mainCanvas.value.width,
+    mainCanvas.value.height
+  )
   undoStack.value.push(imgData)
   if (undoStack.value.length > MAX_HISTORY) {
     undoStack.value.shift()
@@ -327,7 +366,13 @@ function drawInitialSkills() {
       ctx.fillStyle = c
       const angle = (idx * Math.PI) / 2
       ctx.beginPath()
-      ctx.arc(px + Math.cos(angle) * 9, py + Math.sin(angle) * 9, 2, 0, Math.PI * 2)
+      ctx.arc(
+        px + Math.cos(angle) * 9,
+        py + Math.sin(angle) * 9,
+        2,
+        0,
+        Math.PI * 2
+      )
       ctx.fill()
     })
     ctx.restore()
@@ -350,10 +395,13 @@ function drawInitialSkills() {
     const startX = Math.floor((w - gridW) / 2)
 
     skills.value.forEach((skill, i) => {
-      const isOddLast = i === skills.value.length - 1 && skills.value.length % 2 !== 0
+      const isOddLast =
+        i === skills.value.length - 1 && skills.value.length % 2 !== 0
       const col = i % 2
       const row = Math.floor(i / 2)
-      const bx = isOddLast ? Math.floor((w - boxW) / 2) : (startX + col * (boxW + gapX))
+      const bx = isOddLast
+        ? Math.floor((w - boxW) / 2)
+        : startX + col * (boxW + gapX)
       const by = startY + row * (boxH + gapY)
 
       // Retro button / card frame
@@ -401,7 +449,13 @@ function drawInitialSkills() {
       ctx.fillStyle = c
       const angle = ((idx + 4) * Math.PI) / 4
       ctx.beginPath()
-      ctx.arc(px + Math.cos(angle) * 16, py + Math.sin(angle) * 16, 4, 0, Math.PI * 2)
+      ctx.arc(
+        px + Math.cos(angle) * 16,
+        py + Math.sin(angle) * 16,
+        4,
+        0,
+        Math.PI * 2
+      )
       ctx.fill()
     })
     ctx.restore()
@@ -464,7 +518,12 @@ function floodFill(startX: number, startY: number, fillHex: string) {
   const targetB = data[startIdx + 2]
   const targetA = data[startIdx + 3]
 
-  if (targetR === fillR && targetG === fillG && targetB === fillB && targetA === fillA) {
+  if (
+    targetR === fillR &&
+    targetG === fillG &&
+    targetB === fillB &&
+    targetA === fillA
+  ) {
     return
   }
 
@@ -541,7 +600,7 @@ function drawShape(
   x1: number,
   y1: number,
   strokeCol: string,
-  fillCol: string,
+  fillCol: string
 ) {
   const x = Math.min(x0, x1)
   const y = Math.min(y0, y1)
@@ -590,7 +649,15 @@ function drawShape(
   if (type === 'ellipse') {
     const cx = x + w / 2
     const cy = y + h / 2
-    ctx.ellipse(cx, cy, Math.max(0.1, w / 2), Math.max(0.1, h / 2), 0, 0, Math.PI * 2)
+    ctx.ellipse(
+      cx,
+      cy,
+      Math.max(0.1, w / 2),
+      Math.max(0.1, h / 2),
+      0,
+      0,
+      Math.PI * 2
+    )
     if (shapeMode.value === 'fill') {
       ctx.fill()
     } else if (shapeMode.value === 'stroke_fill') {
@@ -615,12 +682,14 @@ function onPointerDown(e: PointerEvent) {
   startPoint = coords
   lastPoint = coords
 
-  const currentColor = activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
+  const currentColor =
+    activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
 
   // Magnifier Tool
   if (activeTool.value === 'magnifier') {
     if (e.button === 0) {
-      zoomLevel.value = zoomLevel.value === 1 ? 2 : zoomLevel.value === 2 ? 4 : 1
+      zoomLevel.value =
+        zoomLevel.value === 1 ? 2 : zoomLevel.value === 2 ? 4 : 1
     } else {
       zoomLevel.value = 1
     }
@@ -668,9 +737,17 @@ function onPointerDown(e: PointerEvent) {
   }
 
   // Selection Dragging
-  if (selection.value.active && (activeTool.value === 'rect_select' || activeTool.value === 'star_select')) {
+  if (
+    selection.value.active &&
+    (activeTool.value === 'rect_select' || activeTool.value === 'star_select')
+  ) {
     const s = selection.value
-    if (coords.x >= s.x && coords.x <= s.x + s.w && coords.y >= s.y && coords.y <= s.y + s.h) {
+    if (
+      coords.x >= s.x &&
+      coords.x <= s.x + s.w &&
+      coords.y >= s.y &&
+      coords.y <= s.y + s.h
+    ) {
       s.dragging = true
       s.dragOffset = { x: coords.x - s.x, y: coords.y - s.y }
       return
@@ -723,8 +800,17 @@ function onPointerMove(e: PointerEvent) {
   mouseCoords.value = coords
 
   if (!isPointerDown) {
-    if (activeTool.value === 'eraser' && overlayCtx.value && overlayCanvas.value) {
-      overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+    if (
+      activeTool.value === 'eraser' &&
+      overlayCtx.value &&
+      overlayCanvas.value
+    ) {
+      overlayCtx.value.clearRect(
+        0,
+        0,
+        overlayCanvas.value.width,
+        overlayCanvas.value.height
+      )
       overlayCtx.value.strokeStyle = '#000000'
       overlayCtx.value.lineWidth = 1
       const s = eraserSize.value
@@ -733,8 +819,10 @@ function onPointerMove(e: PointerEvent) {
     return
   }
 
-  const currentColor = activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
-  const altColor = activeMouseButton === 2 ? primaryColor.value : secondaryColor.value
+  const currentColor =
+    activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
+  const altColor =
+    activeMouseButton === 2 ? primaryColor.value : secondaryColor.value
 
   shapeBox.value = {
     w: Math.abs(coords.x - startPoint.x),
@@ -742,7 +830,10 @@ function onPointerMove(e: PointerEvent) {
   }
 
   // Selection Moving
-  if (selection.value.dragging && (activeTool.value === 'rect_select' || activeTool.value === 'star_select')) {
+  if (
+    selection.value.dragging &&
+    (activeTool.value === 'rect_select' || activeTool.value === 'star_select')
+  ) {
     selection.value.x = coords.x - selection.value.dragOffset.x
     selection.value.y = coords.y - selection.value.dragOffset.y
     renderSelectionOverlay()
@@ -768,16 +859,30 @@ function onPointerMove(e: PointerEvent) {
     if (mainCtx.value) {
       const size = eraserSize.value
       mainCtx.value.fillStyle = secondaryColor.value
-      mainCtx.value.fillRect(coords.x - size / 2, coords.y - size / 2, size, size)
+      mainCtx.value.fillRect(
+        coords.x - size / 2,
+        coords.y - size / 2,
+        size,
+        size
+      )
     }
   } else if (activeTool.value === 'airbrush') {
     sprayAt(coords.x, coords.y, currentColor)
   }
 
   // Shape Previews on Overlay Canvas
-  if (['line', 'rect', 'round_rect', 'ellipse', 'curve'].includes(activeTool.value)) {
+  if (
+    ['line', 'rect', 'round_rect', 'ellipse', 'curve'].includes(
+      activeTool.value
+    )
+  ) {
     if (overlayCtx.value && overlayCanvas.value) {
-      overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+      overlayCtx.value.clearRect(
+        0,
+        0,
+        overlayCanvas.value.width,
+        overlayCanvas.value.height
+      )
       drawShape(
         overlayCtx.value,
         activeTool.value,
@@ -786,15 +891,23 @@ function onPointerMove(e: PointerEvent) {
         coords.x,
         coords.y,
         currentColor,
-        altColor,
+        altColor
       )
     }
   }
 
   // Marquee Selection Box
-  if (activeTool.value === 'rect_select' || activeTool.value === 'star_select') {
+  if (
+    activeTool.value === 'rect_select' ||
+    activeTool.value === 'star_select'
+  ) {
     if (!selection.value.active && overlayCtx.value && overlayCanvas.value) {
-      overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+      overlayCtx.value.clearRect(
+        0,
+        0,
+        overlayCanvas.value.width,
+        overlayCanvas.value.height
+      )
       overlayCtx.value.strokeStyle = '#000000'
       overlayCtx.value.lineWidth = 1
       overlayCtx.value.setLineDash([3, 3])
@@ -820,13 +933,18 @@ function onPointerUp(e: PointerEvent) {
   }
 
   const coords = getCanvasCoords(e)
-  const currentColor = activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
-  const altColor = activeMouseButton === 2 ? primaryColor.value : secondaryColor.value
+  const currentColor =
+    activeMouseButton === 2 ? secondaryColor.value : primaryColor.value
+  const altColor =
+    activeMouseButton === 2 ? primaryColor.value : secondaryColor.value
 
   shapeBox.value = null
 
   // Selection tool release
-  if (activeTool.value === 'rect_select' || activeTool.value === 'star_select') {
+  if (
+    activeTool.value === 'rect_select' ||
+    activeTool.value === 'star_select'
+  ) {
     if (selection.value.dragging) {
       selection.value.dragging = false
       return
@@ -859,7 +977,11 @@ function onPointerUp(e: PointerEvent) {
   }
 
   // Commit Shape to Main Canvas
-  if (['line', 'rect', 'round_rect', 'ellipse', 'curve'].includes(activeTool.value)) {
+  if (
+    ['line', 'rect', 'round_rect', 'ellipse', 'curve'].includes(
+      activeTool.value
+    )
+  ) {
     if (mainCtx.value && overlayCtx.value && overlayCanvas.value) {
       drawShape(
         mainCtx.value,
@@ -869,19 +991,27 @@ function onPointerUp(e: PointerEvent) {
         coords.x,
         coords.y,
         currentColor,
-        altColor,
+        altColor
       )
-      overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+      overlayCtx.value.clearRect(
+        0,
+        0,
+        overlayCanvas.value.width,
+        overlayCanvas.value.height
+      )
       pushHistory()
     }
-  } else if (['pencil', 'brush', 'eraser', 'airbrush'].includes(activeTool.value)) {
+  } else if (
+    ['pencil', 'brush', 'eraser', 'airbrush'].includes(activeTool.value)
+  ) {
     pushHistory()
   }
 }
 
 // Render selection floating overlay with marquee handles
 function renderSelectionOverlay() {
-  if (!overlayCtx.value || !overlayCanvas.value || !selection.value.active) return
+  if (!overlayCtx.value || !overlayCanvas.value || !selection.value.active)
+    return
   const ctx = overlayCtx.value
   const s = selection.value
 
@@ -892,7 +1022,7 @@ function renderSelectionOverlay() {
       const copy = new ImageData(
         new Uint8ClampedArray(s.imageData.data),
         s.imageData.width,
-        s.imageData.height,
+        s.imageData.height
       )
       const secR = parseInt(secondaryColor.value.slice(1, 3), 16)
       const secG = parseInt(secondaryColor.value.slice(3, 5), 16)
@@ -935,7 +1065,13 @@ function renderSelectionOverlay() {
 }
 
 function commitSelection() {
-  if (!selection.value.active || !mainCtx.value || !overlayCtx.value || !overlayCanvas.value) return
+  if (
+    !selection.value.active ||
+    !mainCtx.value ||
+    !overlayCtx.value ||
+    !overlayCanvas.value
+  )
+    return
   const s = selection.value
 
   if (s.imageData) {
@@ -943,7 +1079,7 @@ function commitSelection() {
       const copy = new ImageData(
         new Uint8ClampedArray(s.imageData.data),
         s.imageData.width,
-        s.imageData.height,
+        s.imageData.height
       )
       const secR = parseInt(secondaryColor.value.slice(1, 3), 16)
       const secG = parseInt(secondaryColor.value.slice(3, 5), 16)
@@ -968,15 +1104,26 @@ function commitSelection() {
     }
   }
 
-  overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+  overlayCtx.value.clearRect(
+    0,
+    0,
+    overlayCanvas.value.width,
+    overlayCanvas.value.height
+  )
   selection.value.active = false
   selection.value.imageData = null
   pushHistory()
 }
 
 function deleteSelection() {
-  if (!selection.value.active || !overlayCtx.value || !overlayCanvas.value) return
-  overlayCtx.value.clearRect(0, 0, overlayCanvas.value.width, overlayCanvas.value.height)
+  if (!selection.value.active || !overlayCtx.value || !overlayCanvas.value)
+    return
+  overlayCtx.value.clearRect(
+    0,
+    0,
+    overlayCanvas.value.width,
+    overlayCanvas.value.height
+  )
   selection.value.active = false
   selection.value.imageData = null
   pushHistory()
@@ -989,7 +1136,11 @@ function commitText() {
   if (txt) {
     mainCtx.value.fillStyle = primaryColor.value
     mainCtx.value.font = `${textInput.value.fontSize}px w95fa, "Courier New", monospace`
-    mainCtx.value.fillText(txt, textInput.value.x, textInput.value.y + textInput.value.fontSize)
+    mainCtx.value.fillText(
+      txt,
+      textInput.value.x,
+      textInput.value.y + textInput.value.fontSize
+    )
     pushHistory()
   }
   textInput.value.visible = false
@@ -1021,7 +1172,12 @@ function handleRestoreSkills() {
 
 function handleInvert() {
   if (!mainCtx.value || !mainCanvas.value) return
-  const imgData = mainCtx.value.getImageData(0, 0, mainCanvas.value.width, mainCanvas.value.height)
+  const imgData = mainCtx.value.getImageData(
+    0,
+    0,
+    mainCanvas.value.width,
+    mainCanvas.value.height
+  )
   const d = imgData.data
   for (let i = 0; i < d.length; i += 4) {
     d[i] = 255 - d[i]
@@ -1043,6 +1199,17 @@ function handleClear() {
 
 function handleExit() {
   emit('close')
+}
+
+function resetPalette() {
+  primaryColor.value = '#000000'
+  secondaryColor.value = '#ffffff'
+  activeMenu.value = null
+}
+
+function showAbout() {
+  showAboutModal.value = true
+  activeMenu.value = null
 }
 
 // Keyboard shortcuts
@@ -1083,7 +1250,9 @@ onMounted(() => {
     }
 
     if (mainCanvas.value && overlayCanvas.value) {
-      mainCtx.value = mainCanvas.value.getContext('2d', { willReadFrequently: true })
+      mainCtx.value = mainCanvas.value.getContext('2d', {
+        willReadFrequently: true,
+      })
       overlayCtx.value = overlayCanvas.value.getContext('2d')
       updateCanvasSize()
     }
@@ -1119,23 +1288,32 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'file' ? null : 'file'"
           >
-            <u>{{ messages.paint.menu.file[0] }}</u>{{ messages.paint.menu.file.slice(1) }}
+            <u>{{ messages.paint.menu.file[0] }}</u
+            >{{ messages.paint.menu.file.slice(1) }}
           </button>
           <div v-if="activeMenu === 'file'" class="paint-dropdown">
             <button type="button" @click="handleNew">
-              <span class="paint-menu-label">{{ messages.paint.menu.new }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.new
+              }}</span>
               <span class="shortcut">Ctrl+N</span>
             </button>
             <button type="button" @click="handleRestoreSkills">
-              <span class="paint-menu-label">{{ messages.paint.menu.restore }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.restore
+              }}</span>
             </button>
             <button type="button" @click="handleSave">
-              <span class="paint-menu-label">{{ messages.paint.menu.save }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.save
+              }}</span>
               <span class="shortcut">Ctrl+S</span>
             </button>
             <hr />
             <button type="button" @click="handleExit">
-              <span class="paint-menu-label">{{ messages.paint.menu.exit }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.exit
+              }}</span>
             </button>
           </div>
         </div>
@@ -1150,20 +1328,35 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'edit' ? null : 'edit'"
           >
-            <u>{{ messages.paint.menu.edit[0] }}</u>{{ messages.paint.menu.edit.slice(1) }}
+            <u>{{ messages.paint.menu.edit[0] }}</u
+            >{{ messages.paint.menu.edit.slice(1) }}
           </button>
           <div v-if="activeMenu === 'edit'" class="paint-dropdown">
-            <button type="button" :disabled="undoStack.length <= 1" @click="handleUndo">
-              <span class="paint-menu-label">{{ messages.paint.menu.undo }}</span>
+            <button
+              type="button"
+              :disabled="undoStack.length <= 1"
+              @click="handleUndo"
+            >
+              <span class="paint-menu-label">{{
+                messages.paint.menu.undo
+              }}</span>
               <span class="shortcut">Ctrl+Z</span>
             </button>
-            <button type="button" :disabled="redoStack.length === 0" @click="handleRedo">
-              <span class="paint-menu-label">{{ messages.paint.menu.redo }}</span>
+            <button
+              type="button"
+              :disabled="redoStack.length === 0"
+              @click="handleRedo"
+            >
+              <span class="paint-menu-label">{{
+                messages.paint.menu.redo
+              }}</span>
               <span class="shortcut">Ctrl+Y</span>
             </button>
             <hr />
             <button type="button" @click="handleClear">
-              <span class="paint-menu-label">{{ messages.paint.menu.clearImage }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.clearImage
+              }}</span>
             </button>
           </div>
         </div>
@@ -1178,17 +1371,24 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'view' ? null : 'view'"
           >
-            <u>{{ messages.paint.menu.view[0] }}</u>{{ messages.paint.menu.view.slice(1) }}
+            <u>{{ messages.paint.menu.view[0] }}</u
+            >{{ messages.paint.menu.view.slice(1) }}
           </button>
           <div v-if="activeMenu === 'view'" class="paint-dropdown">
             <button type="button" @click="zoomLevel = 1">
-              <span class="paint-menu-label">{{ messages.paint.menu.normalSize }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.normalSize
+              }}</span>
             </button>
             <button type="button" @click="zoomLevel = 2">
-              <span class="paint-menu-label">{{ messages.paint.menu.largeSize }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.largeSize
+              }}</span>
             </button>
             <button type="button" @click="zoomLevel = 4">
-              <span class="paint-menu-label">{{ messages.paint.menu.extraLarge }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.extraLarge
+              }}</span>
             </button>
           </div>
         </div>
@@ -1203,15 +1403,20 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'image' ? null : 'image'"
           >
-            <u>{{ messages.paint.menu.image[0] }}</u>{{ messages.paint.menu.image.slice(1) }}
+            <u>{{ messages.paint.menu.image[0] }}</u
+            >{{ messages.paint.menu.image.slice(1) }}
           </button>
           <div v-if="activeMenu === 'image'" class="paint-dropdown">
             <button type="button" @click="handleInvert">
-              <span class="paint-menu-label">{{ messages.paint.menu.invertColors }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.invertColors
+              }}</span>
               <span class="shortcut">Ctrl+I</span>
             </button>
             <button type="button" @click="handleClear">
-              <span class="paint-menu-label">{{ messages.paint.menu.clearImage }}</span>
+              <span class="paint-menu-label">{{
+                messages.paint.menu.clearImage
+              }}</span>
             </button>
           </div>
         </div>
@@ -1226,11 +1431,14 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'colors' ? null : 'colors'"
           >
-            <u>{{ messages.paint.menu.colors[0] }}</u>{{ messages.paint.menu.colors.slice(1) }}
+            <u>{{ messages.paint.menu.colors[0] }}</u
+            >{{ messages.paint.menu.colors.slice(1) }}
           </button>
           <div v-if="activeMenu === 'colors'" class="paint-dropdown">
-            <button type="button" @click="primaryColor = '#000000'; secondaryColor = '#ffffff'; activeMenu = null">
-              <span class="paint-menu-label">{{ messages.paint.menu.resetPalette }}</span>
+            <button type="button" @click="resetPalette">
+              <span class="paint-menu-label">{{
+                messages.paint.menu.resetPalette
+              }}</span>
             </button>
           </div>
         </div>
@@ -1245,11 +1453,14 @@ onUnmounted(() => {
             class="paint-menu__trigger"
             @click="activeMenu = activeMenu === 'help' ? null : 'help'"
           >
-            <u>{{ messages.paint.menu.help[0] }}</u>{{ messages.paint.menu.help.slice(1) }}
+            <u>{{ messages.paint.menu.help[0] }}</u
+            >{{ messages.paint.menu.help.slice(1) }}
           </button>
           <div v-if="activeMenu === 'help'" class="paint-dropdown">
-            <button type="button" @click="showAboutModal = true; activeMenu = null">
-              <span class="paint-menu-label">{{ messages.paint.menu.aboutPaint }}</span>
+            <button type="button" @click="showAbout">
+              <span class="paint-menu-label">{{
+                messages.paint.menu.aboutPaint
+              }}</span>
             </button>
           </div>
         </div>
@@ -1272,7 +1483,13 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="2,2"/>
+              <polygon
+                points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.3"
+                stroke-dasharray="2,2"
+              />
             </svg>
           </button>
           <button
@@ -1285,7 +1502,16 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <rect x="3" y="4" width="18" height="16" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+              <rect
+                x="3"
+                y="4"
+                width="18"
+                height="16"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.3"
+                stroke-dasharray="2.5,2"
+              />
             </svg>
           </button>
 
@@ -1301,9 +1527,33 @@ onUnmounted(() => {
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
               <g transform="rotate(-30 12 12)">
-                <rect x="5" y="7" width="14" height="10" rx="1" fill="#fca5a5" stroke="#000" stroke-width="1.2"/>
-                <rect x="5" y="11" width="14" height="6" fill="#93c5fd" stroke="#000" stroke-width="1.2"/>
-                <line x1="5" y1="11" x2="19" y2="11" stroke="#000" stroke-width="1.2"/>
+                <rect
+                  x="5"
+                  y="7"
+                  width="14"
+                  height="10"
+                  rx="1"
+                  fill="#fca5a5"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="5"
+                  y="11"
+                  width="14"
+                  height="6"
+                  fill="#93c5fd"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="5"
+                  y1="11"
+                  x2="19"
+                  y2="11"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
               </g>
             </svg>
           </button>
@@ -1317,10 +1567,23 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <path d="M7 6 L15 3 L19 11 L11 14 Z" fill="#94a3b8" stroke="#000" stroke-width="1.2"/>
-              <path d="M11 14 L19 11 L16 17 L8 18 Z" fill="#3b82f6" stroke="#000" stroke-width="1.2"/>
-              <path d="M6 16 Q4 21 6 22 Q9 22 10 18 Q12 16 9 16 Z" fill="#2563eb"/>
-              <circle cx="5" cy="18" r="1.5" fill="#2563eb"/>
+              <path
+                d="M7 6 L15 3 L19 11 L11 14 Z"
+                fill="#94a3b8"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+              <path
+                d="M11 14 L19 11 L16 17 L8 18 Z"
+                fill="#3b82f6"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+              <path
+                d="M6 16 Q4 21 6 22 Q9 22 10 18 Q12 16 9 16 Z"
+                fill="#2563eb"
+              />
+              <circle cx="5" cy="18" r="1.5" fill="#2563eb" />
             </svg>
           </button>
 
@@ -1335,10 +1598,15 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <path d="M15 3 L20 8 L18 10 L13 5 Z" fill="#1e293b"/>
-              <path d="M13 5 L18 10 L10 18 L6 18 L6 14 Z" fill="#e2e8f0" stroke="#000" stroke-width="1.2"/>
-              <path d="M6 18 L3 21 L5 21 L7 19 Z" fill="#000"/>
-              <circle cx="3" cy="22" r="1.2" fill="#3b82f6"/>
+              <path d="M15 3 L20 8 L18 10 L13 5 Z" fill="#1e293b" />
+              <path
+                d="M13 5 L18 10 L10 18 L6 18 L6 14 Z"
+                fill="#e2e8f0"
+                stroke="#000"
+                stroke-width="1.2"
+              />
+              <path d="M6 18 L3 21 L5 21 L7 19 Z" fill="#000" />
+              <circle cx="3" cy="22" r="1.2" fill="#3b82f6" />
             </svg>
           </button>
           <button
@@ -1351,9 +1619,29 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <circle cx="10" cy="10" r="6.5" fill="#e0f2fe" stroke="#000" stroke-width="1.8"/>
-              <path d="M7 7 A4 4 0 0 1 11 6" fill="none" stroke="#fff" stroke-width="1.5"/>
-              <line x1="15" y1="15" x2="21" y2="21" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <circle
+                cx="10"
+                cy="10"
+                r="6.5"
+                fill="#e0f2fe"
+                stroke="#000"
+                stroke-width="1.8"
+              />
+              <path
+                d="M7 7 A4 4 0 0 1 11 6"
+                fill="none"
+                stroke="#fff"
+                stroke-width="1.5"
+              />
+              <line
+                x1="15"
+                y1="15"
+                x2="21"
+                y2="21"
+                stroke="#000"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
             </svg>
           </button>
 
@@ -1369,10 +1657,31 @@ onUnmounted(() => {
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
               <g transform="rotate(-45 12 12)">
-                <rect x="5" y="9" width="10" height="6" fill="#eab308" stroke="#000" stroke-width="1.2"/>
-                <rect x="15" y="9" width="4" height="6" fill="#f472b6" stroke="#000" stroke-width="1.2"/>
-                <polygon points="5,9 5,15 1,12" fill="#fed7aa" stroke="#000" stroke-width="1.2"/>
-                <polygon points="2.5,10.5 2.5,13.5 1,12" fill="#000"/>
+                <rect
+                  x="5"
+                  y="9"
+                  width="10"
+                  height="6"
+                  fill="#eab308"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="15"
+                  y="9"
+                  width="4"
+                  height="6"
+                  fill="#f472b6"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <polygon
+                  points="5,9 5,15 1,12"
+                  fill="#fed7aa"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <polygon points="2.5,10.5 2.5,13.5 1,12" fill="#000" />
               </g>
             </svg>
           </button>
@@ -1387,9 +1696,22 @@ onUnmounted(() => {
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
               <g transform="rotate(-45 12 12)">
-                <path d="M12 10 L22 10 L22 14 L12 14 Z" fill="#b45309" stroke="#000" stroke-width="1"/>
-                <rect x="8" y="9.5" width="4" height="5" fill="#94a3b8" stroke="#000" stroke-width="1"/>
-                <path d="M8 10 Q3 9 2 12 Q3 15 8 14 Z" fill="#1e293b"/>
+                <path
+                  d="M12 10 L22 10 L22 14 L12 14 Z"
+                  fill="#b45309"
+                  stroke="#000"
+                  stroke-width="1"
+                />
+                <rect
+                  x="8"
+                  y="9.5"
+                  width="4"
+                  height="5"
+                  fill="#94a3b8"
+                  stroke="#000"
+                  stroke-width="1"
+                />
+                <path d="M8 10 Q3 9 2 12 Q3 15 8 14 Z" fill="#1e293b" />
               </g>
             </svg>
           </button>
@@ -1406,14 +1728,38 @@ onUnmounted(() => {
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
               <g transform="rotate(-25 12 12)">
-                <rect x="8" y="10" width="8" height="11" rx="1" fill="#3b82f6" stroke="#000" stroke-width="1.2"/>
-                <rect x="10" y="6" width="4" height="4" fill="#64748b" stroke="#000" stroke-width="1.2"/>
-                <line x1="9" y1="6" x2="15" y2="6" stroke="#000" stroke-width="1.5"/>
+                <rect
+                  x="8"
+                  y="10"
+                  width="8"
+                  height="11"
+                  rx="1"
+                  fill="#3b82f6"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <rect
+                  x="10"
+                  y="6"
+                  width="4"
+                  height="4"
+                  fill="#64748b"
+                  stroke="#000"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="9"
+                  y1="6"
+                  x2="15"
+                  y2="6"
+                  stroke="#000"
+                  stroke-width="1.5"
+                />
               </g>
-              <circle cx="5" cy="5" r="0.9" fill="#3b82f6"/>
-              <circle cx="8" cy="3" r="1.1" fill="#3b82f6"/>
-              <circle cx="4" cy="9" r="0.9" fill="#3b82f6"/>
-              <circle cx="7" cy="7" r="1.2" fill="#2563eb"/>
+              <circle cx="5" cy="5" r="0.9" fill="#3b82f6" />
+              <circle cx="8" cy="3" r="1.1" fill="#3b82f6" />
+              <circle cx="4" cy="9" r="0.9" fill="#3b82f6" />
+              <circle cx="7" cy="7" r="1.2" fill="#2563eb" />
             </svg>
           </button>
           <button
@@ -1426,7 +1772,17 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <text x="12" y="18" font-family="'Times New Roman', serif" font-weight="bold" font-size="20" text-anchor="middle" fill="#000">A</text>
+              <text
+                x="12"
+                y="18"
+                font-family="'Times New Roman', serif"
+                font-weight="bold"
+                font-size="20"
+                text-anchor="middle"
+                fill="#000"
+              >
+                A
+              </text>
             </svg>
           </button>
 
@@ -1441,7 +1797,14 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <line x1="3" y1="21" x2="21" y2="3" stroke="#000" stroke-width="2"/>
+              <line
+                x1="3"
+                y1="21"
+                x2="21"
+                y2="3"
+                stroke="#000"
+                stroke-width="2"
+              />
             </svg>
           </button>
           <button
@@ -1454,7 +1817,12 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <path d="M3,19 Q7,4 12,12 T21,5" fill="none" stroke="#000" stroke-width="2"/>
+              <path
+                d="M3,19 Q7,4 12,12 T21,5"
+                fill="none"
+                stroke="#000"
+                stroke-width="2"
+              />
             </svg>
           </button>
 
@@ -1469,7 +1837,15 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <rect x="3" y="5" width="18" height="14" fill="none" stroke="#000" stroke-width="1.8"/>
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.8"
+              />
             </svg>
           </button>
           <button
@@ -1482,7 +1858,12 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <polygon points="4,18 9,5 20,7 18,18 10,21" fill="none" stroke="#000" stroke-width="1.8"/>
+              <polygon
+                points="4,18 9,5 20,7 18,18 10,21"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.8"
+              />
             </svg>
           </button>
 
@@ -1497,7 +1878,15 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <ellipse cx="12" cy="12" rx="10" ry="7" fill="none" stroke="#000" stroke-width="1.8"/>
+              <ellipse
+                cx="12"
+                cy="12"
+                rx="10"
+                ry="7"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.8"
+              />
             </svg>
           </button>
           <button
@@ -1510,7 +1899,17 @@ onUnmounted(() => {
             @mouseleave="hoveredTool = null"
           >
             <svg viewBox="0 0 24 24" class="tool-icon">
-              <rect x="3" y="5" width="18" height="14" rx="4" ry="4" fill="none" stroke="#000" stroke-width="1.8"/>
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="4"
+                ry="4"
+                fill="none"
+                stroke="#000"
+                stroke-width="1.8"
+              />
             </svg>
           </button>
         </div>
@@ -1518,7 +1917,9 @@ onUnmounted(() => {
         <!-- Tool Modifier Options Panel -->
         <div class="paint-options-box">
           <!-- Selection Options -->
-          <template v-if="activeTool === 'rect_select' || activeTool === 'star_select'">
+          <template
+            v-if="activeTool === 'rect_select' || activeTool === 'star_select'"
+          >
             <div
               class="option-mode-btn"
               :class="{ 'option-mode-btn--active': !selectionTransparent }"
@@ -1564,7 +1965,10 @@ onUnmounted(() => {
                 :class="{ 'eraser-size-btn--active': eraserSize === s }"
                 @click="eraserSize = s"
               >
-                <span class="eraser-preview" :style="{ width: `${s}px`, height: `${s}px` }" />
+                <span
+                  class="eraser-preview"
+                  :style="{ width: `${s}px`, height: `${s}px` }"
+                />
               </button>
             </div>
           </template>
@@ -1580,7 +1984,10 @@ onUnmounted(() => {
                 :class="{ 'brush-size-btn--active': brushSize === s }"
                 @click="brushSize = s"
               >
-                <span class="brush-dot" :style="{ width: `${s}px`, height: `${s}px` }" />
+                <span
+                  class="brush-dot"
+                  :style="{ width: `${s}px`, height: `${s}px` }"
+                />
               </button>
             </div>
           </template>
@@ -1602,7 +2009,11 @@ onUnmounted(() => {
           </template>
 
           <!-- Shape Fill Modes -->
-          <template v-else-if="['rect', 'round_rect', 'ellipse', 'polygon'].includes(activeTool)">
+          <template
+            v-else-if="
+              ['rect', 'round_rect', 'ellipse', 'polygon'].includes(activeTool)
+            "
+          >
             <div class="shape-options">
               <button
                 type="button"
@@ -1615,7 +2026,9 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="shape-mode-btn"
-                :class="{ 'shape-mode-btn--active': shapeMode === 'stroke_fill' }"
+                :class="{
+                  'shape-mode-btn--active': shapeMode === 'stroke_fill',
+                }"
                 @click="shapeMode = 'stroke_fill'"
               >
                 <span class="shape-mode-rect shape-mode-rect--stroke-fill" />
@@ -1642,7 +2055,10 @@ onUnmounted(() => {
                 :class="{ 'airbrush-size-btn--active': airbrushRadius === r }"
                 @click="airbrushRadius = r"
               >
-                <span class="spray-circle" :style="{ width: `${r}px`, height: `${r}px` }" />
+                <span
+                  class="spray-circle"
+                  :style="{ width: `${r}px`, height: `${r}px` }"
+                />
               </button>
             </div>
           </template>
@@ -1658,7 +2074,10 @@ onUnmounted(() => {
 
       <!-- Center Drawing Area: White Canvas dynamically matching screen/viewport -->
       <div ref="viewportEl" class="paint-canvas-viewport">
-        <div class="canvas-wrapper" :style="{ transform: `scale(${zoomLevel})` }">
+        <div
+          class="canvas-wrapper"
+          :style="{ transform: `scale(${zoomLevel})` }"
+        >
           <canvas
             ref="mainCanvas"
             :width="canvasWidth"
@@ -1732,7 +2151,9 @@ onUnmounted(() => {
         {{ currentStatus }}
       </div>
       <div class="status-panel status-panel--coords">
-        <span v-if="mouseCoords">{{ mouseCoords.x }}, {{ mouseCoords.y }} px</span>
+        <span v-if="mouseCoords"
+          >{{ mouseCoords.x }}, {{ mouseCoords.y }} px</span
+        >
       </div>
       <div class="status-panel status-panel--dims">
         <span v-if="shapeBox">{{ shapeBox.w }}x{{ shapeBox.h }}</span>
@@ -1740,7 +2161,11 @@ onUnmounted(() => {
     </div>
 
     <!-- About Modal (Retro Win95 Dialog) -->
-    <div v-if="showAboutModal" class="about-modal-backdrop" @click="showAboutModal = false">
+    <div
+      v-if="showAboutModal"
+      class="about-modal-backdrop"
+      @click="showAboutModal = false"
+    >
       <div class="about-dialog" @click.stop>
         <div class="about-dialog__titlebar">
           <span>{{ messages.paint.aboutDialog.title }}</span>
@@ -1756,11 +2181,19 @@ onUnmounted(() => {
           </div>
           <hr />
           <div class="about-dialog__content">
-            <p><strong>{{ messages.paint.aboutDialog.specialty }}</strong></p>
+            <p>
+              <strong>{{ messages.paint.aboutDialog.specialty }}</strong>
+            </p>
             <p>{{ messages.paint.aboutDialog.skillsTitle }}</p>
           </div>
           <div class="about-dialog__footer">
-            <button type="button" class="retro-dlg-btn" @click="showAboutModal = false">{{ messages.paint.aboutDialog.ok }}</button>
+            <button
+              type="button"
+              class="retro-dlg-btn"
+              @click="showAboutModal = false"
+            >
+              {{ messages.paint.aboutDialog.ok }}
+            </button>
           </div>
         </div>
       </div>
@@ -2392,7 +2825,6 @@ onUnmounted(() => {
   margin: 4px 0;
   line-height: 1.4;
 }
-
 
 .about-dialog__footer {
   display: flex;

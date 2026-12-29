@@ -5,7 +5,8 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import Grid from '../minesweeper/Grid.vue'
 import Menu from '../minesweeper/Menu.vue'
 
-const asset = (name) => new URL(`../../assets/minesweeper/img/${name}`, import.meta.url).href
+const asset = (name) =>
+  new URL(`../../assets/minesweeper/img/${name}`, import.meta.url).href
 
 let bArray = []
 let tArray = []
@@ -148,7 +149,9 @@ onUnmounted(listenPause)
         :class="{ 'minesweeper__menu-button--active': menuOpen }"
         type="button"
         @click.stop="toggleMenu"
-      >Game</button>
+      >
+        Game
+      </button>
       <Menu
         v-show="menuOpen"
         @click.stop="toggleMenu"
@@ -162,7 +165,7 @@ onUnmounted(listenPause)
       <div class="minesweeper__game-panel">
         <div class="minesweeper__display-row">
           <div class="minesweeper__display">
-            <img v-for="image in ldArray" :key="image" :src="image" alt="">
+            <img v-for="image in ldArray" :key="image" :src="image" alt="" />
           </div>
           <button class="minesweeper__face" type="button" @click="reloadGrid">
             <img
@@ -172,10 +175,10 @@ onUnmounted(listenPause)
               @mouseup.left="faceUnClick"
               @touchstart="faceClick"
               @touchend="faceUnClick"
-            >
+            />
           </button>
           <div class="minesweeper__display">
-            <img v-for="image in rdArray" :key="image" :src="image" alt="">
+            <img v-for="image in rdArray" :key="image" :src="image" alt="" />
           </div>
         </div>
         <div

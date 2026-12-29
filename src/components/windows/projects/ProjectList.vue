@@ -21,7 +21,9 @@ const emit = defineEmits<{
         v-for="project in projects"
         :key="project.id"
         class="project-item-card"
-        :class="{ 'project-item-card--selected': selectedProjectId === project.id }"
+        :class="{
+          'project-item-card--selected': selectedProjectId === project.id,
+        }"
         type="button"
         @click="emit('select', project.id)"
         @dblclick="emit('open', project)"

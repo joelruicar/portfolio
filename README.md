@@ -57,13 +57,13 @@ Vite will display the local address in the terminal, usually `http://localhost:5
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Starts the Vite development server. |
-| `npm run build` | Checks types and generates the production build. |
-| `npm run preview` | Serves the production build locally. |
-| `npm run format:check` | Checks file formatting with Prettier. |
-| `npm run format` | Formats the project files with Prettier. |
+| Command                | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `npm run dev`          | Starts the Vite development server.              |
+| `npm run build`        | Checks types and generates the production build. |
+| `npm run preview`      | Serves the production build locally.             |
+| `npm run format:check` | Checks file formatting with Prettier.            |
+| `npm run format`       | Formats the project files with Prettier.         |
 
 Before creating a production build, it is recommended to run:
 
@@ -124,4 +124,3 @@ The [`public/CNAME`](./public/CNAME) file preserves a custom domain when deployi
 ## License
 
 This repository contains a personal portfolio and its associated resources. Please contact the author before reusing the code or visual assets.
-

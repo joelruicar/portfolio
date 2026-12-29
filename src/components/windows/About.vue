@@ -17,10 +17,7 @@ const formattedViewEl = ref<HTMLDivElement | null>(null)
 const fileInputEl = ref<HTMLInputElement | null>(null)
 
 function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
 // Case 2: Formatted bio with colored titles and functional clickable links
@@ -144,6 +141,16 @@ function closeAllMenus() {
   activeMenu.value = null
 }
 
+function showHelp() {
+  showHelpDialog.value = true
+  closeAllMenus()
+}
+
+function showAbout() {
+  showAboutDialog.value = true
+  closeAllMenus()
+}
+
 function onWindowPointerDown(e: PointerEvent) {
   const target = e.target as HTMLElement | null
   if (!target?.closest('.notepad-menu')) {
@@ -196,7 +203,9 @@ function onFileSelected(event: Event) {
 
 function handleSaveFile() {
   closeAllMenus()
-  const content = isDirty.value ? bioText.value : messages.value.notepad.defaultBio
+  const content = isDirty.value
+    ? bioText.value
+    : messages.value.notepad.defaultBio
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -316,7 +325,10 @@ function handleTimeDate() {
   closeAllMenus()
   if (!isDirty.value) return
   const now = new Date()
-  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const timeStr = now.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
   const dateStr = now.toLocaleDateString()
   insertAtCursor(`${timeStr} ${dateStr}`)
 }
@@ -386,7 +398,9 @@ function findNext() {
     } else {
       const text = messages.value.notepad.defaultBio
       const target = searchMatchCase.value ? text : text.toLowerCase()
-      const needle = searchMatchCase.value ? searchQuery.value : searchQuery.value.toLowerCase()
+      const needle = searchMatchCase.value
+        ? searchQuery.value
+        : searchQuery.value.toLowerCase()
       searchNotFoundMsg.value = !target.includes(needle)
     }
     return
@@ -503,7 +517,10 @@ const tempFontCssFamily = computed(() => {
 
 onMounted(() => {
   document.addEventListener('pointerdown', onWindowPointerDown)
-  if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 768px)').matches
+  ) {
     wordWrap.value = true
   }
 })
@@ -528,139 +545,197 @@ onUnmounted(() => {
     <header class="notepad-menubar">
       <div class="notepad-menus-group">
         <!-- FILE MENU -->
-        <div class="notepad-menu" :class="{ 'notepad-menu--open': activeMenu === 'file' }">
+        <div
+          class="notepad-menu"
+          :class="{ 'notepad-menu--open': activeMenu === 'file' }"
+        >
           <button
             type="button"
             class="notepad-menu__trigger"
             @pointerdown.stop="toggleMenu('file')"
             @mouseenter="onMenuHover('file')"
           >
-            <u>{{ messages.notepad.menu.file[0] }}</u>{{ messages.notepad.menu.file.slice(1) }}
+            <u>{{ messages.notepad.menu.file[0] }}</u
+            >{{ messages.notepad.menu.file.slice(1) }}
           </button>
           <div v-if="activeMenu === 'file'" class="notepad-dropdown">
             <button type="button" @click="handleNew">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.new }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.new
+              }}</span>
               <span class="shortcut">Ctrl+N</span>
             </button>
             <button type="button" @click="handleRestoreBio">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.restoreBio }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.restoreBio
+              }}</span>
             </button>
             <button type="button" @click="handleOpenFilePicker">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.open }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.open
+              }}</span>
               <span class="shortcut">Ctrl+O</span>
             </button>
             <button type="button" @click="handleSaveFile">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.save }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.save
+              }}</span>
               <span class="shortcut">Ctrl+S</span>
             </button>
             <button type="button" @click="handleSaveFile">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.saveAs }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.saveAs
+              }}</span>
             </button>
             <hr class="notepad-menu-hr" />
             <button type="button" @click="handlePrint">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.print }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.print
+              }}</span>
               <span class="shortcut">Ctrl+P</span>
             </button>
             <hr class="notepad-menu-hr" />
             <button type="button" @click="handleExit">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.exit }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.exit
+              }}</span>
             </button>
           </div>
         </div>
 
         <!-- EDIT MENU -->
-        <div class="notepad-menu" :class="{ 'notepad-menu--open': activeMenu === 'edit' }">
+        <div
+          class="notepad-menu"
+          :class="{ 'notepad-menu--open': activeMenu === 'edit' }"
+        >
           <button
             type="button"
             class="notepad-menu__trigger"
             @pointerdown.stop="toggleMenu('edit')"
             @mouseenter="onMenuHover('edit')"
           >
-            <u>{{ messages.notepad.menu.edit[0] }}</u>{{ messages.notepad.menu.edit.slice(1) }}
+            <u>{{ messages.notepad.menu.edit[0] }}</u
+            >{{ messages.notepad.menu.edit.slice(1) }}
           </button>
           <div v-if="activeMenu === 'edit'" class="notepad-dropdown">
             <button type="button" @click="handleUndo">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.undo }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.undo
+              }}</span>
               <span class="shortcut">Ctrl+Z</span>
             </button>
             <hr class="notepad-menu-hr" />
             <button type="button" @click="handleCut">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.cut }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.cut
+              }}</span>
               <span class="shortcut">Ctrl+X</span>
             </button>
             <button type="button" @click="handleCopy">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.copy }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.copy
+              }}</span>
               <span class="shortcut">Ctrl+C</span>
             </button>
             <button type="button" @click="handlePaste">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.paste }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.paste
+              }}</span>
               <span class="shortcut">Ctrl+V</span>
             </button>
             <button type="button" @click="handleDelete">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.delete }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.delete
+              }}</span>
               <span class="shortcut">Del</span>
             </button>
             <hr class="notepad-menu-hr" />
             <button type="button" @click="handleSelectAll">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.selectAll }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.selectAll
+              }}</span>
               <span class="shortcut">Ctrl+A</span>
             </button>
             <button type="button" @click="handleTimeDate">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.timeDate }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.timeDate
+              }}</span>
               <span class="shortcut">F5</span>
             </button>
             <hr class="notepad-menu-hr" />
             <button type="button" @click="handleToggleWordWrap">
               <span class="notepad-menu-label">
-                <span class="check-mark" :style="{ visibility: wordWrap ? 'visible' : 'hidden' }">✓</span>
+                <span
+                  class="check-mark"
+                  :style="{ visibility: wordWrap ? 'visible' : 'hidden' }"
+                  >✓</span
+                >
                 {{ messages.notepad.menu.wordWrap }}
               </span>
             </button>
             <button type="button" @click="openFontDialog">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.font }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.font
+              }}</span>
             </button>
           </div>
         </div>
 
         <!-- SEARCH MENU -->
-        <div class="notepad-menu" :class="{ 'notepad-menu--open': activeMenu === 'search' }">
+        <div
+          class="notepad-menu"
+          :class="{ 'notepad-menu--open': activeMenu === 'search' }"
+        >
           <button
             type="button"
             class="notepad-menu__trigger"
             @pointerdown.stop="toggleMenu('search')"
             @mouseenter="onMenuHover('search')"
           >
-            <u>{{ messages.notepad.menu.search[0] }}</u>{{ messages.notepad.menu.search.slice(1) }}
+            <u>{{ messages.notepad.menu.search[0] }}</u
+            >{{ messages.notepad.menu.search.slice(1) }}
           </button>
           <div v-if="activeMenu === 'search'" class="notepad-dropdown">
             <button type="button" @click="openFindDialog">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.find }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.find
+              }}</span>
               <span class="shortcut">Ctrl+F</span>
             </button>
             <button type="button" @click="findNext">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.findNext }}</span>
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.findNext
+              }}</span>
               <span class="shortcut">F3</span>
             </button>
           </div>
         </div>
 
         <!-- HELP MENU -->
-        <div class="notepad-menu" :class="{ 'notepad-menu--open': activeMenu === 'help' }">
+        <div
+          class="notepad-menu"
+          :class="{ 'notepad-menu--open': activeMenu === 'help' }"
+        >
           <button
             type="button"
             class="notepad-menu__trigger"
             @pointerdown.stop="toggleMenu('help')"
             @mouseenter="onMenuHover('help')"
           >
-            <u>{{ messages.notepad.menu.help[0] }}</u>{{ messages.notepad.menu.help.slice(1) }}
+            <u>{{ messages.notepad.menu.help[0] }}</u
+            >{{ messages.notepad.menu.help.slice(1) }}
           </button>
           <div v-if="activeMenu === 'help'" class="notepad-dropdown">
-            <button type="button" @click="showHelpDialog = true; closeAllMenus()">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.helpTopics }}</span>
+            <button type="button" @click="showHelp">
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.helpTopics
+              }}</span>
             </button>
             <hr class="notepad-menu-hr" />
-            <button type="button" @click="showAboutDialog = true; closeAllMenus()">
-              <span class="notepad-menu-label">{{ messages.notepad.menu.aboutNotepad }}</span>
+            <button type="button" @click="showAbout">
+              <span class="notepad-menu-label">{{
+                messages.notepad.menu.aboutNotepad
+              }}</span>
             </button>
           </div>
         </div>
@@ -702,16 +777,30 @@ onUnmounted(() => {
     </main>
 
     <!-- RETRO DIALOG: Find (Ctrl+F) -->
-    <div v-if="showFindDialog" class="notepad-modal-backdrop" @click="showFindDialog = false">
+    <div
+      v-if="showFindDialog"
+      class="notepad-modal-backdrop"
+      @click="showFindDialog = false"
+    >
       <div class="retro-dialog find-dialog" @click.stop>
         <div class="retro-dialog__titlebar">
-          <div class="retro-dialog__title">{{ messages.notepad.dialogs.findTitle }}</div>
-          <button type="button" class="retro-dialog__close" @click="showFindDialog = false">×</button>
+          <div class="retro-dialog__title">
+            {{ messages.notepad.dialogs.findTitle }}
+          </div>
+          <button
+            type="button"
+            class="retro-dialog__close"
+            @click="showFindDialog = false"
+          >
+            ×
+          </button>
         </div>
         <div class="retro-dialog__body find-dialog__body">
           <div class="find-form-left">
             <div class="find-input-row">
-              <label for="find-what-input">{{ messages.notepad.dialogs.findWhat }}</label>
+              <label for="find-what-input">{{
+                messages.notepad.dialogs.findWhat
+              }}</label>
               <input
                 id="find-what-input"
                 v-model="searchQuery"
@@ -746,7 +835,11 @@ onUnmounted(() => {
             <button type="button" class="retro-button" @click="findNext">
               {{ messages.notepad.dialogs.findNextBtn }}
             </button>
-            <button type="button" class="retro-button" @click="showFindDialog = false">
+            <button
+              type="button"
+              class="retro-button"
+              @click="showFindDialog = false"
+            >
               {{ messages.notepad.dialogs.cancelBtn }}
             </button>
           </div>
@@ -755,11 +848,23 @@ onUnmounted(() => {
     </div>
 
     <!-- RETRO DIALOG: Font -->
-    <div v-if="showFontDialog" class="notepad-modal-backdrop" @click="showFontDialog = false">
+    <div
+      v-if="showFontDialog"
+      class="notepad-modal-backdrop"
+      @click="showFontDialog = false"
+    >
       <div class="retro-dialog font-dialog" @click.stop>
         <div class="retro-dialog__titlebar">
-          <div class="retro-dialog__title">{{ messages.notepad.dialogs.fontTitle }}</div>
-          <button type="button" class="retro-dialog__close" @click="showFontDialog = false">×</button>
+          <div class="retro-dialog__title">
+            {{ messages.notepad.dialogs.fontTitle }}
+          </div>
+          <button
+            type="button"
+            class="retro-dialog__close"
+            @click="showFontDialog = false"
+          >
+            ×
+          </button>
         </div>
         <div class="retro-dialog__body font-dialog__body">
           <div class="font-selectors-row">
@@ -770,22 +875,30 @@ onUnmounted(() => {
                   class="retro-listbox-item"
                   :class="{ selected: tempFont === 'courier' }"
                   @click="tempFont = 'courier'"
-                >Courier New</div>
+                >
+                  Courier New
+                </div>
                 <div
                   class="retro-listbox-item"
                   :class="{ selected: tempFont === 'lucida' }"
                   @click="tempFont = 'lucida'"
-                >Lucida Console</div>
+                >
+                  Lucida Console
+                </div>
                 <div
                   class="retro-listbox-item"
                   :class="{ selected: tempFont === 'fixedsys' }"
                   @click="tempFont = 'fixedsys'"
-                >Fixedsys / W95FA</div>
+                >
+                  Fixedsys / W95FA
+                </div>
                 <div
                   class="retro-listbox-item"
                   :class="{ selected: tempFont === 'sans' }"
                   @click="tempFont = 'sans'"
-                >MS Sans Serif</div>
+                >
+                  MS Sans Serif
+                </div>
               </div>
             </div>
             <div class="font-col font-col--size">
@@ -797,7 +910,9 @@ onUnmounted(() => {
                   class="retro-listbox-item"
                   :class="{ selected: tempFontSize === size }"
                   @click="tempFontSize = size"
-                >{{ size }} pt</div>
+                >
+                  {{ size }} pt
+                </div>
               </div>
             </div>
           </div>
@@ -807,7 +922,10 @@ onUnmounted(() => {
             <legend>{{ messages.notepad.dialogs.sampleText }}</legend>
             <div
               class="font-sample-box"
-              :style="{ fontFamily: tempFontCssFamily, fontSize: `${tempFontSize}px` }"
+              :style="{
+                fontFamily: tempFontCssFamily,
+                fontSize: `${tempFontSize}px`,
+              }"
             >
               AaBbYyZz 0123456789
             </div>
@@ -817,7 +935,11 @@ onUnmounted(() => {
             <button type="button" class="retro-button" @click="applyFontDialog">
               {{ messages.notepad.dialogs.okBtn }}
             </button>
-            <button type="button" class="retro-button" @click="showFontDialog = false">
+            <button
+              type="button"
+              class="retro-button"
+              @click="showFontDialog = false"
+            >
               {{ messages.notepad.dialogs.cancelBtn }}
             </button>
           </div>
@@ -826,23 +948,54 @@ onUnmounted(() => {
     </div>
 
     <!-- RETRO DIALOG: Help Topics -->
-    <div v-if="showHelpDialog" class="notepad-modal-backdrop" @click="showHelpDialog = false">
+    <div
+      v-if="showHelpDialog"
+      class="notepad-modal-backdrop"
+      @click="showHelpDialog = false"
+    >
       <div class="retro-dialog help-dialog" @click.stop>
         <div class="retro-dialog__titlebar">
-          <div class="retro-dialog__title">{{ messages.notepad.menu.helpTopics }}</div>
-          <button type="button" class="retro-dialog__close" @click="showHelpDialog = false">×</button>
+          <div class="retro-dialog__title">
+            {{ messages.notepad.menu.helpTopics }}
+          </div>
+          <button
+            type="button"
+            class="retro-dialog__close"
+            @click="showHelpDialog = false"
+          >
+            ×
+          </button>
         </div>
         <div class="retro-dialog__body help-dialog__body">
           <div class="help-info-content">
             <h4>Notepad Portfolio Edition</h4>
-            <p>• <strong>F5</strong>: Inserta fecha y hora actual en la posición del cursor.</p>
-            <p>• <strong>Ctrl+F / F3</strong>: Busca texto en el documento hacia arriba o hacia abajo.</p>
-            <p>• <strong>Edición > Ajuste de línea</strong>: Alterna entre desplazamiento horizontal libre y ajuste al ancho.</p>
-            <p>• <strong>Archivo > Guardar</strong>: Descarga el archivo de texto directamente a tu equipo.</p>
-            <p>• <strong>Archivo > Restaurar</strong>: Vuelve a cargar la biografía original en el idioma seleccionado.</p>
+            <p>
+              • <strong>F5</strong>: Inserta fecha y hora actual en la posición
+              del cursor.
+            </p>
+            <p>
+              • <strong>Ctrl+F / F3</strong>: Busca texto en el documento hacia
+              arriba o hacia abajo.
+            </p>
+            <p>
+              • <strong>Edición > Ajuste de línea</strong>: Alterna entre
+              desplazamiento horizontal libre y ajuste al ancho.
+            </p>
+            <p>
+              • <strong>Archivo > Guardar</strong>: Descarga el archivo de texto
+              directamente a tu equipo.
+            </p>
+            <p>
+              • <strong>Archivo > Restaurar</strong>: Vuelve a cargar la
+              biografía original en el idioma seleccionado.
+            </p>
           </div>
           <div class="dialog-actions-row">
-            <button type="button" class="retro-button" @click="showHelpDialog = false">
+            <button
+              type="button"
+              class="retro-button"
+              @click="showHelpDialog = false"
+            >
               {{ messages.notepad.dialogs.aboutOk }}
             </button>
           </div>
@@ -851,29 +1004,51 @@ onUnmounted(() => {
     </div>
 
     <!-- RETRO DIALOG: About Notepad (Windows 95 Classic) -->
-    <div v-if="showAboutDialog" class="notepad-modal-backdrop" @click="showAboutDialog = false">
+    <div
+      v-if="showAboutDialog"
+      class="notepad-modal-backdrop"
+      @click="showAboutDialog = false"
+    >
       <div class="retro-dialog about-dialog" @click.stop>
         <div class="retro-dialog__titlebar">
-          <div class="retro-dialog__title">{{ messages.notepad.dialogs.aboutTitle }}</div>
-          <button type="button" class="retro-dialog__close" @click="showAboutDialog = false">×</button>
+          <div class="retro-dialog__title">
+            {{ messages.notepad.dialogs.aboutTitle }}
+          </div>
+          <button
+            type="button"
+            class="retro-dialog__close"
+            @click="showAboutDialog = false"
+          >
+            ×
+          </button>
         </div>
         <div class="retro-dialog__body about-dialog__body">
           <div class="about-header-row">
             <img :src="wordpadIcon" alt="Notepad Icon" class="about-icon" />
             <div class="about-titles">
               <h3>{{ messages.notepad.dialogs.aboutHeading }}</h3>
-              <p class="about-sub">{{ messages.notepad.dialogs.aboutSubheading }}</p>
+              <p class="about-sub">
+                {{ messages.notepad.dialogs.aboutSubheading }}
+              </p>
             </div>
           </div>
           <hr class="retro-dialog-hr" />
           <div class="about-details">
-            <p><strong>{{ messages.notepad.dialogs.aboutDev }}</strong></p>
+            <p>
+              <strong>{{ messages.notepad.dialogs.aboutDev }}</strong>
+            </p>
             <p>{{ messages.notepad.dialogs.aboutSpecialty }}</p>
             <p class="stats-line">{{ messages.notepad.dialogs.aboutMemory }}</p>
-            <p class="stats-line">{{ messages.notepad.dialogs.aboutResources }}</p>
+            <p class="stats-line">
+              {{ messages.notepad.dialogs.aboutResources }}
+            </p>
           </div>
           <div class="dialog-actions-row">
-            <button type="button" class="retro-button" @click="showAboutDialog = false">
+            <button
+              type="button"
+              class="retro-button"
+              @click="showAboutDialog = false"
+            >
               {{ messages.notepad.dialogs.aboutOk }}
             </button>
           </div>
@@ -1030,7 +1205,9 @@ onUnmounted(() => {
   /* Classic 3D Sunken Border */
   border: 1px solid;
   border-color: #808080 #ffffff #ffffff #808080;
-  box-shadow: inset 1px 1px 0 #000000, inset -1px -1px 0 #dfdfdf;
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #dfdfdf;
   overflow: hidden;
   position: relative;
   container-type: inline-size;
@@ -1082,8 +1259,12 @@ onUnmounted(() => {
 .notepad-textarea::-webkit-scrollbar-track,
 .notepad-formatted-view::-webkit-scrollbar-track {
   background: #dfdfdf;
-  background-image: radial-gradient(#808080 25%, transparent 25%), radial-gradient(#808080 25%, #dfdfdf 25%);
-  background-position: 0 0, 1px 1px;
+  background-image:
+    radial-gradient(#808080 25%, transparent 25%),
+    radial-gradient(#808080 25%, #dfdfdf 25%);
+  background-position:
+    0 0,
+    1px 1px;
   background-size: 2px 2px;
 }
 
@@ -1092,7 +1273,9 @@ onUnmounted(() => {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #ffffff #000000 #000000 #ffffff;
-  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
 }
 
 .notepad-textarea::-webkit-scrollbar-button,
@@ -1102,11 +1285,12 @@ onUnmounted(() => {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #ffffff #000000 #000000 #ffffff;
-  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
   background-repeat: no-repeat;
   background-position: center;
 }
-
 
 /* -------------------------------------------------------------
    Bio Formatted Elements (Titles, Links, Separators)
@@ -1151,7 +1335,9 @@ onUnmounted(() => {
   object-position: center top;
   border: 2px solid;
   border-color: #808080 #ffffff #ffffff #808080;
-  box-shadow: inset 1px 1px 0 #000000, 1px 1px 0 #404040;
+  box-shadow:
+    inset 1px 1px 0 #000000,
+    1px 1px 0 #404040;
   background: #c0c0c0;
   padding: 3px;
   display: block;
@@ -1259,7 +1445,9 @@ onUnmounted(() => {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #ffffff #000000 #000000 #ffffff;
-  box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
   font-family: inherit;
   font-size: 11px;
   padding: 3px 12px;
@@ -1499,8 +1687,6 @@ onUnmounted(() => {
     width: 0;
     height: 0;
   }
-
-
 }
 
 /* Container queries: triggers in real time when user resizes the window */

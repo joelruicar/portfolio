@@ -47,7 +47,10 @@ const commands: Record<string, (args: string[]) => string[]> = {
   help: () => ['Comandos disponibles: HELP, ECHO, DIR, TREE, CLS, VER, EXIT'],
   ver: () => ['Windows 95 [Versión 4.00.950]'],
   echo: (args) => [args.join(' ')],
-  dir: () => ['El volumen de la unidad C no tiene etiqueta.', ' Directorio de C:\\'],
+  dir: () => [
+    'El volumen de la unidad C no tiene etiqueta.',
+    ' Directorio de C:\\',
+  ],
   tree: () => projectTree,
   cls: () => {
     output.value = []
@@ -98,11 +101,9 @@ onMounted(focusInput)
 <template>
   <div class="terminal" @click="focusInput">
     <div ref="scroller" class="screen">
-      <div
-        v-for="(line, i) in output"
-        :key="i"
-        class="line"
-      >{{ line.text }}</div>
+      <div v-for="(line, i) in output" :key="i" class="line">
+        {{ line.text }}
+      </div>
 
       <div class="line prompt-line">
         <span>{{ PROMPT }}</span>
@@ -158,7 +159,9 @@ onMounted(focusInput)
   background: #c0c0c0;
   border: 2px solid;
   border-color: #fff #404040 #404040 #fff;
-  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #dfdfdf;
 }
 
 .line {

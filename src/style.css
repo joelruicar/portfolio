@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: w95fa;
   src: url(./assets/w95f.woff);
@@ -20,11 +19,10 @@ body {
   margin: 0;
 }
 
-
 #app {
 }
 #center {
-    width: 1126px;
+  width: 1126px;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;

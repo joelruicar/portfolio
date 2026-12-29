@@ -117,7 +117,11 @@ onUnmounted(() => {
       >
         <img :src="start" alt="" /> <span>{{ messages.start }}</span>
       </button>
-      <StartMenu v-if="menuOpen" @open-minesweeper="openMinesweeper" @open-cmd="openCMD" />
+      <StartMenu
+        v-if="menuOpen"
+        @open-minesweeper="openMinesweeper"
+        @open-cmd="openCMD"
+      />
     </div>
     <div class="quick-launch" aria-label="Quick Launch">
       <span class="quick-launch__handle" aria-hidden="true" />
@@ -147,7 +151,10 @@ onUnmounted(() => {
         v-for="window in store.windows"
         :key="window.id"
         class="taskbar__item"
-        :class="{ 'taskbar__item--active': store.activeId === window.id && !window.minimized }"
+        :class="{
+          'taskbar__item--active':
+            store.activeId === window.id && !window.minimized,
+        }"
         type="button"
         :aria-pressed="store.activeId === window.id && !window.minimized"
         @click="toggleWindow(window.id)"
@@ -198,9 +205,13 @@ onUnmounted(() => {
   padding: 2px;
   background: #c0c0c0;
   border-top: 2px solid #fff;
-  z-index: 9999; 
+  z-index: 9999;
 }
-.taskbar__items { display: flex; gap: 2px; flex: 1; }
+.taskbar__items {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
 
 .quick-launch {
   display: flex;

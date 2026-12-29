@@ -32,20 +32,22 @@ const windowComponents: Record<OsWindow['folder'], Component> = {
   skills: Skills,
 }
 
-const icons = ref<Array<{ id: OsWindow['folder']; icon: string; x: number; y: number }>>([
+const icons = ref<
+  Array<{ id: OsWindow['folder']; icon: string; x: number; y: number }>
+>([
   { id: 'about', icon: wordpadIcon, x: 24, y: 24 },
   { id: 'projects', icon: directoryIcon, x: 24, y: 108 },
   { id: 'skills', icon: paintIcon, x: 24, y: 192 },
   { id: 'contact', icon: contactIcon, x: 24, y: 276 },
   { id: 'minesweeper', icon: minesweeperIcon, x: 24, y: 444 },
-  { id: 'run', icon: promptIcon, x: 24, y: 528},
+  { id: 'run', icon: promptIcon, x: 24, y: 528 },
 ])
 
 const translatedIcons = computed(() =>
   icons.value.map((icon) => ({
     ...icon,
     label: messages.value[icon.id],
-  })),
+  }))
 )
 
 const selectedIcons = ref<string[]>([])
@@ -86,7 +88,7 @@ function onPointerDown(e: PointerEvent) {
   selectedIcons.value = []
   selecting.value = true
   start.value = current.value = pointFromEvent(e)
-  desktop.value!.setPointerCapture(e.pointerId) 
+  desktop.value!.setPointerCapture(e.pointerId)
 }
 
 function onPointerMove(e: PointerEvent) {
@@ -108,7 +110,9 @@ function selectIcon(id: string) {
 }
 
 function startIconDrag(id: string) {
-  const idsToMove = selectedIcons.value.includes(id) ? selectedIcons.value : [id]
+  const idsToMove = selectedIcons.value.includes(id)
+    ? selectedIcons.value
+    : [id]
   dragStartPositions.clear()
 
   icons.value
@@ -120,9 +124,9 @@ function startIconDrag(id: string) {
 
 function hasOverlappingIcons() {
   return icons.value.some((icon, index) =>
-    icons.value.slice(index + 1).some((otherIcon) =>
-      iconsOverlap(icon, otherIcon, { x: 0, y: 0 }),
-    ),
+    icons.value
+      .slice(index + 1)
+      .some((otherIcon) => iconsOverlap(icon, otherIcon, { x: 0, y: 0 }))
   )
 }
 
@@ -163,7 +167,7 @@ function isIconSelected(icon: { x: number; y: number }) {
 function iconsOverlap(
   first: { x: number; y: number },
   second: { x: number; y: number },
-  delta: { x: number; y: number },
+  delta: { x: number; y: number }
 ) {
   return (
     first.x + delta.x < second.x + iconWidth &&
@@ -179,7 +183,9 @@ function moveIcon(id: string, delta: { x: number; y: number }) {
   const maxX = Math.max(0, desktop.value.clientWidth - iconWidth)
   const maxY = Math.max(0, desktop.value.clientHeight - iconHeight)
 
-  const idsToMove = selectedIcons.value.includes(id) ? selectedIcons.value : [id]
+  const idsToMove = selectedIcons.value.includes(id)
+    ? selectedIcons.value
+    : [id]
   const iconsToMove = icons.value.filter((icon) => idsToMove.includes(icon.id))
   if (iconsToMove.length === 0) return
 
@@ -261,7 +267,7 @@ onMounted(() => {
 .desktop {
   width: 100%;
   position: relative;
-  user-select: none; 
+  user-select: none;
   min-width: 100dvw;
   height: 100dvh;
   min-height: 100dvh;

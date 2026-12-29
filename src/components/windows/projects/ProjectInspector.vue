@@ -19,7 +19,11 @@ defineProps<{
   <section class="projects-inspector-pane">
     <div class="inspector-header">
       <div class="inspector-title-row">
-        <img :src="projectIcon || fallbackIcon" alt="" class="inspector-title-icon" />
+        <img
+          :src="projectIcon || fallbackIcon"
+          alt=""
+          class="inspector-title-icon"
+        />
         <h3 class="inspector-title">{{ project.title }}</h3>
       </div>
       <div class="inspector-category">{{ project.category }}</div>
@@ -27,7 +31,11 @@ defineProps<{
 
     <div class="inspector-preview-box">
       <div v-if="projectImage" class="image-preview-wrapper">
-        <img :src="projectImage" :alt="project.title" class="project-preview-img" />
+        <img
+          :src="projectImage"
+          :alt="project.title"
+          class="project-preview-img"
+        />
       </div>
       <div v-else class="generic-placeholder">
         <img :src="fallbackIcon" alt="" class="generic-icon" />
@@ -38,7 +46,9 @@ defineProps<{
     <div class="inspector-body">
       <p class="inspector-desc">{{ project.fullDesc }}</p>
       <div class="inspector-highlights">
-        <div class="highlights-heading">Aspectos destacados y arquitectura:</div>
+        <div class="highlights-heading">
+          Aspectos destacados y arquitectura:
+        </div>
         <ul class="highlights-list">
           <li v-for="(highlight, index) in project.highlights" :key="index">
             {{ highlight }}
@@ -48,7 +58,11 @@ defineProps<{
       <div class="inspector-tech-section">
         <span class="tech-label">Stack tecnológico:</span>
         <div class="tech-chips-list">
-          <span v-for="technology in project.tech" :key="technology" class="tech-chip">
+          <span
+            v-for="technology in project.tech"
+            :key="technology"
+            class="tech-chip"
+          >
             {{ technology }}
           </span>
         </div>
@@ -63,10 +77,16 @@ defineProps<{
         >
           {{ labels.liveDemo }}
         </a>
-        <span v-else-if="project.id === 'portfolio'" class="retro-btn retro-btn--disabled">
+        <span
+          v-else-if="project.id === 'portfolio'"
+          class="retro-btn retro-btn--disabled"
+        >
           ★ {{ project.title }}
         </span>
-        <span v-else-if="project.isLocalOnly" class="retro-btn retro-btn--local">
+        <span
+          v-else-if="project.isLocalOnly"
+          class="retro-btn retro-btn--local"
+        >
           💻 {{ labels.localBadge }}
         </span>
         <a

@@ -18,10 +18,12 @@ export const useWindowsStore = defineStore('windows', () => {
   let topZ = 1
 
   function open(win: Omit<OsWindow, 'minimized' | 'zIndex' | 'position'>) {
-    const existing = windows.value.find(w => w.id === win.id)
+    const existing = windows.value.find((w) => w.id === win.id)
     if (existing) return focus(existing.id)
     const offset = windows.value.length * 24
-    const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 699px)').matches
+    const isMobile =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 699px)').matches
     const initialPosition = isMobile
       ? { x: 12, y: 16 }
       : { x: 160 + offset, y: 80 + offset }
@@ -35,7 +37,7 @@ export const useWindowsStore = defineStore('windows', () => {
   }
 
   function focus(id: string) {
-    const w = windows.value.find(w => w.id === id)
+    const w = windows.value.find((w) => w.id === id)
     if (!w) return
     w.minimized = false
     w.zIndex = ++topZ
@@ -43,18 +45,18 @@ export const useWindowsStore = defineStore('windows', () => {
   }
 
   function minimize(id: string) {
-    const w = windows.value.find(w => w.id === id)
+    const w = windows.value.find((w) => w.id === id)
     if (w) w.minimized = true
     if (activeId.value === id) activeId.value = null
   }
 
   function move(id: string, position: { x: number; y: number }) {
-    const window = windows.value.find(w => w.id === id)
+    const window = windows.value.find((w) => w.id === id)
     if (window) window.position = position
   }
 
   function close(id: string) {
-    windows.value = windows.value.filter(w => w.id !== id)
+    windows.value = windows.value.filter((w) => w.id !== id)
     if (activeId.value === id) activeId.value = null
   }
 

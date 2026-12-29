@@ -15,7 +15,9 @@ defineProps<{
       </div>
       <div class="cv-card__meta">
         <span class="cv-badge cv-badge--date">{{ experience.period }}</span>
-        <span class="cv-badge cv-badge--location">{{ experience.location }}</span>
+        <span class="cv-badge cv-badge--location">{{
+          experience.location
+        }}</span>
       </div>
     </div>
 
@@ -28,7 +30,11 @@ defineProps<{
     <div v-if="experience.tech.length" class="cv-card__tech">
       <span class="cv-tech-label">Stack:</span>
       <div class="cv-tech-list">
-        <span v-for="technology in experience.tech" :key="technology" class="cv-tech-chip">
+        <span
+          v-for="technology in experience.tech"
+          :key="technology"
+          class="cv-tech-chip"
+        >
           {{ technology }}
         </span>
       </div>
