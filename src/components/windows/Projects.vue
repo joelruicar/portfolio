@@ -1,25 +1,22 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useI18n, type ProjectItem } from '../../i18n'
+import { useI18n } from '../../i18n'
 import directoryIcon from '../../assets/directory.ico'
-import promptIcon from '../../assets/prompt.ico'
-import explorerIcon from '../../assets/explorer.ico'
-import gitIcon from '../../assets/git.ico'
 import windowsLogo from '../../assets/windowslogo.png'
-import cttIcon from '../../assets/CTT.ico'
-import frigleamIcon from '../../assets/frigleam.ico'
-import chessIcon from '../../assets/chess.ico'
-import cttImg from '../../assets/CTT.png'
-import frigleamImg from '../../assets/frigleam.png'
-import deskImg from '../../assets/desk.jpg'
-import ollamaImg from '../../assets/ollama.png'
-import chessImg from '../../assets/chess.png'
+import {
+  getProjects,
+  projectIcons,
+  projectImages,
+  type ProjectItem,
+} from '../../content/projects'
+import ProjectList from './projects/ProjectList.vue'
+import ProjectInspector from './projects/ProjectInspector.vue'
 
 const emit = defineEmits<{
   close: []
 }>()
 
-const { messages } = useI18n()
+const { messages, locale } = useI18n()
 
 // Selected project ID (defaults to 'ctt')
 const selectedProjectId = ref<string>('ctt')
@@ -31,26 +28,8 @@ const showAboutDialog = ref(false)
 type ProjectsMenuKey = 'file' | 'edit' | 'view' | 'help'
 const activeMenu = ref<ProjectsMenuKey | null>(null)
 
-// Project icons map
-const projectIcons: Record<string, string> = {
-  ctt: cttIcon,
-  frigleam: frigleamIcon,
-  portfolio: explorerIcon,
-  ollama: promptIcon,
-  chess: chessIcon,
-}
-
-// Project images map
-const projectImages: Record<string, string | null> = {
-  ctt: cttImg,
-  frigleam: frigleamImg,
-  portfolio: deskImg,
-  ollama: ollamaImg,
-  chess: chessImg,
-}
-
-// Current projects list from i18n
-const projects = computed<ProjectItem[]>(() => messages.value.projectsApp.items)
+// Centralized project content
+const projects = computed<ProjectItem[]>(() => getProjects(locale.value))
 
 // Currently selected project item
 const selectedProject = computed<ProjectItem>(() => {
@@ -276,142 +255,25 @@ onUnmounted(() => {
 
     <!-- 4. Main Explorer Workspace (Split View) -->
     <main class="projects-workspace">
-      <!-- Left: File / Project List Pane -->
-      <section class="projects-file-pane">
-        <div class="icons-grid">
-          <button
-            v-for="proj in projects"
-            :key="proj.id"
-            class="project-item-card"
-            :class="{
-              'project-item-card--selected': selectedProjectId === proj.id,
-            }"
-            type="button"
-            @click="selectProject(proj.id)"
-            @dblclick="handleOpenProject(proj)"
-            @keydown.enter="handleOpenProject(proj)"
-          >
-            <div class="item-icon-wrapper">
-              <img
-                :src="projectIcons[proj.id] || directoryIcon"
-                :alt="proj.title"
-                class="item-icon-img"
-              />
-            </div>
-            <div class="item-label-text">{{ proj.title }}</div>
-          </button>
-        </div>
-      </section>
-
-      <!-- Right: Inspector / Preview Pane -->
-      <section class="projects-inspector-pane">
-        <div class="inspector-header">
-          <div class="inspector-title-row">
-            <img
-              :src="projectIcons[selectedProject.id] || directoryIcon"
-              alt=""
-              class="inspector-title-icon"
-            />
-            <h3 class="inspector-title">{{ selectedProject.title }}</h3>
-          </div>
-          <div class="inspector-category">{{ selectedProject.category }}</div>
-        </div>
-
-        <!-- Preview Graphic Container -->
-        <div class="inspector-preview-box">
-          <!-- Real Image Preview -->
-          <div
-            v-if="projectImages[selectedProject.id]"
-            class="image-preview-wrapper"
-          >
-            <img
-              :src="projectImages[selectedProject.id]!"
-              :alt="selectedProject.title"
-              class="project-preview-img"
-            />
-          </div>
-
-          <!-- Fallback Graphic -->
-          <div v-else class="generic-placeholder">
-            <img :src="directoryIcon" alt="" class="generic-icon" />
-            <span>Vista previa del proyecto</span>
-          </div>
-        </div>
-
-        <!-- Description -->
-        <div class="inspector-body">
-          <p class="inspector-desc">{{ selectedProject.fullDesc }}</p>
-
-          <!-- Key Highlights -->
-          <div class="inspector-highlights">
-            <div class="highlights-heading">
-              Aspectos destacados & arquitectura:
-            </div>
-            <ul class="highlights-list">
-              <li v-for="(hl, hIdx) in selectedProject.highlights" :key="hIdx">
-                {{ hl }}
-              </li>
-            </ul>
-          </div>
-
-          <!-- Tech Stack Chips -->
-          <div class="inspector-tech-section">
-            <span class="tech-label">Stack tecnológico:</span>
-            <div class="tech-chips-list">
-              <span
-                v-for="t in selectedProject.tech"
-                :key="t"
-                class="tech-chip"
-              >
-                {{ t }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Action Buttons Bar -->
-          <div class="inspector-actions-bar">
-            <!-- Live Demo Button -->
-            <a
-              v-if="selectedProject.liveUrl && selectedProject.liveUrl !== '#'"
-              :href="selectedProject.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="retro-btn retro-btn--primary"
-            >
-              {{ messages.projectsApp.actions.liveDemo }}
-            </a>
-
-            <!-- Portfolio Self Note -->
-            <span
-              v-else-if="selectedProject.id === 'portfolio'"
-              class="retro-btn retro-btn--disabled"
-              title="¡Estás explorando este proyecto en este momento!"
-            >
-              ★ {{ selectedProject.title }}
-            </span>
-
-            <!-- Ollama Local Badge -->
-            <span
-              v-else-if="selectedProject.isLocalOnly"
-              class="retro-btn retro-btn--local"
-              title="Este proyecto se ejecuta en localhost comunicándose con Ollama"
-            >
-              💻 {{ messages.projectsApp.actions.localBadge }}
-            </span>
-
-            <!-- GitHub Code Button -->
-            <a
-              :href="selectedProject.githubUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="retro-btn"
-            >
-              <img :src="gitIcon" alt="" class="btn-git-icon" />
-              {{ messages.projectsApp.actions.githubRepo }}
-            </a>
-          </div>
-        </div>
-      </section>
+      <ProjectList
+        :projects="projects"
+        :selected-project-id="selectedProjectId"
+        :project-icons="projectIcons"
+        :fallback-icon="directoryIcon"
+        @select="selectProject"
+        @open="handleOpenProject"
+      />
+      <ProjectInspector
+        :project="selectedProject"
+        :project-icon="projectIcons[selectedProject.id]"
+        :project-image="projectImages[selectedProject.id]"
+        :fallback-icon="directoryIcon"
+        :labels="{
+          liveDemo: messages.projectsApp.actions.liveDemo,
+          githubRepo: messages.projectsApp.actions.githubRepo,
+          localBadge: messages.projectsApp.actions.localBadge,
+        }"
+      />
     </main>
 
     <!-- 5. Status Bar -->

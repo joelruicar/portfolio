@@ -84,8 +84,12 @@ npm run build
 │   │   ├── minesweeper/    # Minesweeper components
 │   │   └── windows/        # Portfolio window content
 │   ├── stores/             # Global window state
+│   ├── content/            # Projects, profile, experience, and skills
+│   ├── i18n/
+│   │   ├── locales/        # ES, EN, and DE interface translations
+│   │   └── types.ts        # Shared translation types
 │   ├── App.vue             # Root component
-│   ├── i18n.ts             # Translations and content types
+│   ├── i18n.ts             # Internationalization entry point
 │   ├── main.ts             # Entry point
 │   └── style.css           # Global styles
 ├── index.html              # Vite HTML entry point

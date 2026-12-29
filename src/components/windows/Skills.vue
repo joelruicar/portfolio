@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, nextTick, computed, watch } from 'vue'
 import { useI18n } from '../../i18n'
+import { skillsContent } from '../../content/skills'
 
 const emit = defineEmits<{
   close: []
 }>()
 
 const { messages, locale } = useI18n()
+const skills = computed(() => skillsContent[locale.value])
 
 // Tools definition
 export type PaintTool =
@@ -249,8 +251,7 @@ function drawInitialSkills() {
   ctx.textAlign = 'center'
   ctx.fillText(messages.value.paint.canvas.title, w / 2, isSingleCol ? 33 : 37)
 
-  // Skill Badges Grid from i18n
-  const skills = messages.value.paint.canvas.skills
+  // Skill Badges Grid
 
   if (isSingleCol) {
     // -------------------------------------------------------------
@@ -261,7 +262,7 @@ function drawInitialSkills() {
     const boxH = 48
     const gapY = 8
 
-    skills.forEach((skill, i) => {
+    skills.value.forEach((skill, i) => {
       const bx = 12
       const by = startY + i * (boxH + gapY)
 
@@ -291,7 +292,7 @@ function drawInitialSkills() {
     })
 
     // Doodles at the bottom
-    const bottomY = startY + skills.length * (boxH + gapY) + 12
+    const bottomY = startY + skills.value.length * (boxH + gapY) + 12
     // Smiley
     ctx.fillStyle = '#ffff00'
     ctx.beginPath()
@@ -340,7 +341,7 @@ function drawInitialSkills() {
     // 2 COLUMNAS (PANTALLA ANCHA / DESKTOP)
     // -------------------------------------------------------------
     const startY = 68
-    const numRows = Math.ceil(skills.length / 2)
+    const numRows = Math.ceil(skills.value.length / 2)
     const gapX = 16
     const gapY = 14
     const boxW = Math.min(250, Math.floor((w - 48 - gapX) / 2))
@@ -348,8 +349,8 @@ function drawInitialSkills() {
     const gridW = 2 * boxW + gapX
     const startX = Math.floor((w - gridW) / 2)
 
-    skills.forEach((skill, i) => {
-      const isOddLast = i === skills.length - 1 && skills.length % 2 !== 0
+    skills.value.forEach((skill, i) => {
+      const isOddLast = i === skills.value.length - 1 && skills.value.length % 2 !== 0
       const col = i % 2
       const row = Math.floor(i / 2)
       const bx = isOddLast ? Math.floor((w - boxW) / 2) : (startX + col * (boxW + gapX))

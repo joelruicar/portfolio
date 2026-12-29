@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from '../../i18n'
 import contactIcon from '../../assets/contact.ico'
+import ExperienceCard from './ExperienceCard.vue'
+import { computed } from 'vue'
+import { profileContent } from '../../content/profile'
 
-const { messages } = useI18n()
+const { messages, locale } = useI18n()
+const experience = computed(() => profileContent[locale.value].experience)
 </script>
 
 <template>
@@ -32,37 +36,11 @@ const { messages } = useI18n()
     <!-- Main Experience Cards Panel -->
     <main class="cv-content-panel">
       <div class="cv-cards-list">
-        <article
-          v-for="(exp, idx) in messages.cv.experience"
+        <ExperienceCard
+          v-for="(exp, idx) in experience"
           :key="idx"
-          class="cv-card"
-        >
-          <div class="cv-card__header">
-            <div class="cv-card__title-group">
-              <h3 class="cv-card__company">{{ exp.company }}</h3>
-              <div class="cv-card__role">{{ exp.role }}</div>
-            </div>
-            <div class="cv-card__meta">
-              <span class="cv-badge cv-badge--date">{{ exp.period }}</span>
-              <span class="cv-badge cv-badge--location">{{ exp.location }}</span>
-            </div>
-          </div>
-
-          <ul class="cv-card__bullets">
-            <li v-for="(b, bIdx) in exp.bullets" :key="bIdx">
-              {{ b }}
-            </li>
-          </ul>
-
-          <div v-if="exp.tech && exp.tech.length" class="cv-card__tech">
-            <span class="cv-tech-label">Stack:</span>
-            <div class="cv-tech-list">
-              <span v-for="t in exp.tech" :key="t" class="cv-tech-chip">
-                {{ t }}
-              </span>
-            </div>
-          </div>
-        </article>
+          :experience="exp"
+        />
       </div>
     </main>
   </div>
