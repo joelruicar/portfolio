@@ -279,14 +279,14 @@ onUnmounted(() => {
       <!-- Left: File / Project List Pane -->
       <section class="projects-file-pane">
         <div class="icons-grid">
-          <div
+          <button
             v-for="proj in projects"
             :key="proj.id"
             class="project-item-card"
             :class="{
               'project-item-card--selected': selectedProjectId === proj.id,
             }"
-            tabindex="0"
+            type="button"
             @click="selectProject(proj.id)"
             @dblclick="handleOpenProject(proj)"
             @keydown.enter="handleOpenProject(proj)"
@@ -299,7 +299,7 @@ onUnmounted(() => {
               />
             </div>
             <div class="item-label-text">{{ proj.title }}</div>
-          </div>
+          </button>
         </div>
       </section>
 
@@ -731,12 +731,17 @@ onUnmounted(() => {
 
 .project-item-card {
   display: flex;
+  width: 100%;
+  box-sizing: border-box;
   align-items: center;
   gap: 10px;
   padding: 6px 8px;
   cursor: pointer;
   background: #fafafa;
   border: 1px solid #e0e0e0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
 .project-item-card:hover {

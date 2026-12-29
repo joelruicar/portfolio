@@ -28,17 +28,18 @@ const props = defineProps<{
 }>()
 
 onMounted(() => {
-  if (!window.matchMedia('(max-width: 699px)').matches) return
-
   nextTick(() => {
     const frame = frameElement.value
     const desktop = frame?.parentElement
     if (!frame || !desktop) return
+    frameElement.value?.focus()
 
-    emit('move', {
-      x: Math.max(0, (desktop.clientWidth - frame.offsetWidth) / 2),
-      y: Math.max(0, (desktop.clientHeight - 35 - frame.offsetHeight) / 2),
-    })
+    if (window.matchMedia('(max-width: 699px)').matches) {
+      emit('move', {
+        x: Math.max(0, (desktop.clientWidth - frame.offsetWidth) / 2),
+        y: Math.max(0, (desktop.clientHeight - 35 - frame.offsetHeight) / 2),
+      })
+    }
   })
 })
 
@@ -189,6 +190,10 @@ onUnmounted(() => {
   <article
     ref="frameElement"
     class="window"
+    role="dialog"
+    aria-modal="false"
+    :aria-label="title"
+    tabindex="-1"
     :class="{
       'window--dragging': dragging,
       'window--resizing': resizing,

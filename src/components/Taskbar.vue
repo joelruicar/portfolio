@@ -36,6 +36,12 @@ function toggleLanguageMenu() {
   languageOpen.value = !languageOpen.value
 }
 
+function closeMenusWithEscape(event: KeyboardEvent) {
+  if (event.key !== 'Escape') return
+  languageOpen.value = false
+  menuOpen.value = false
+}
+
 function openMinesweeper() {
   store.open({
     id: 'minesweeper',
@@ -88,11 +94,13 @@ function closeStartMenu(event: PointerEvent) {
 onMounted(() => {
   document.addEventListener('pointerdown', closeLanguageMenu)
   document.addEventListener('pointerdown', closeStartMenu)
+  document.addEventListener('keydown', closeMenusWithEscape)
 })
 
 onUnmounted(() => {
   document.removeEventListener('pointerdown', closeLanguageMenu)
   document.removeEventListener('pointerdown', closeStartMenu)
+  document.removeEventListener('keydown', closeMenusWithEscape)
 })
 </script>
 
@@ -174,7 +182,7 @@ onUnmounted(() => {
       </div>
     </div>
     <div class="tray">
-      <span class="clock"> <image :src="soundIcon" alt=""/>{{ time }}</span>
+      <span class="clock"><img :src="soundIcon" alt="" />{{ time }}</span>
     </div>
   </footer>
 </template>

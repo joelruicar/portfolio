@@ -30,7 +30,6 @@ const projectTree = [
   '│   │   ├── desktop/',
   '│   │   ├── minesweeper/',
   '│   │   ├── windows/',
-  '│   │   ├── Loading.vue',
   '│   │   ├── StartMenu.vue',
   '│   │   └── Taskbar.vue',
   '│   ├── stores/',

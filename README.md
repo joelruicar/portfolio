@@ -13,7 +13,7 @@ Interactive personal portfolio inspired by Windows 95. The site presents Joel Ru
 - Simulated command-line application with project information.
 - Functional Minesweeper clone with difficulty levels, a bomb counter, and a timer.
 - Responsive design for small screens.
-- Animations and state management with VueUse, GSAP, and Pinia.
+- State management with Pinia.
 
 ## Technologies
 

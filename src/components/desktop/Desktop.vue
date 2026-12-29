@@ -215,6 +215,7 @@ onMounted(() => {
   <section
     ref="desktop"
     class="desktop"
+    aria-label="Portfolio desktop"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
     @pointerup="onPointerUp"

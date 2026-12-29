@@ -40,8 +40,13 @@ const applyTileImg = () => {
 </script>
 
 <template>
-    <button class="minesweeper-tile" @click="$emit('showTile', x, y)" @contextmenu.prevent="$emit('flag', x, y)" @press="$emit('flag', x, y)" >
-        <img :src="applyTileImg()" alt="tile">
+    <button
+        class="minesweeper-tile"
+        :aria-label="`Tile ${x + 1}, ${y + 1}: ${tile === 'n' ? 'covered' : 'revealed or flagged'}`"
+        @click="$emit('showTile', x, y)"
+        @contextmenu.prevent="$emit('flag', x, y)"
+    >
+        <img :src="applyTileImg()" alt="">
     </button>
 </template>
 

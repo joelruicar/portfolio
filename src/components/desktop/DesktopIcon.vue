@@ -66,6 +66,7 @@ function onPointerUp(event: PointerEvent) {
 <template>
   <button
     class="desktop-icon"
+    :aria-label="label"
     :class="{ dragging, selected }"
     :style="{ left: `${x}px`, top: `${y}px` }"
     type="button"
