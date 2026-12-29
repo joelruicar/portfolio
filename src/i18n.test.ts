@@ -29,7 +29,7 @@ describe('useI18n', () => {
 
     i18n.setLocale('en')
 
-    expect(document.title).toBe('Joel Ruiz Carrillo | Software Developer')
+    expect(document.title).toBe('Joel Ruiz Carrillo')
     expect(document.documentElement.lang).toBe('en')
     expect(
       document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')

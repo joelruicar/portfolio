@@ -25,6 +25,7 @@ const formattedBioHtml = computed(() => {
   const lines = messages.value.notepad.defaultBio.split('\n')
   let headerBorderCount = 0
   let inHeader = false
+  let inLanguages = false
   const output: string[] = []
 
   function processLine(rawLine: string): string {
@@ -72,6 +73,7 @@ const formattedBioHtml = computed(() => {
 
     // Section Titles
     if (/^\[.+\]$/.test(line.trim())) {
+      inLanguages = /^\[(IDIOMAS|LANGUAGES|SPRACHEN)\]$/i.test(line.trim())
       if (/^\[(PERFIL|PROFILE|PROFIL)\]$/i.test(line.trim())) {
         output.push(
           `<span class="bio-section-title">${escaped}</span><div class="bio-profile-photo-card"><img src="/me.webp" alt="Joel Ruiz" width="420" height="550" fetchpriority="high" class="bio-profile-photo" /></div>`
@@ -80,6 +82,16 @@ const formattedBioHtml = computed(() => {
       }
       output.push(`<span class="bio-section-title">${escaped}</span>`)
       return
+    }
+
+    if (inLanguages) {
+      const language = line.match(/^\s*•\s*([^:]+):\s*(.*)$/)
+      if (language) {
+        output.push(
+          `<span class="bio-language-row"><span class="bio-language-name"><span class="bio-bullet">•</span> <span class="bio-key">${escapeHtml(language[1])}:</span></span><span class="bio-language-level">${escapeHtml(language[2])}</span></span>`
+        )
+        return
+      }
     }
 
     output.push(processLine(line))
@@ -1360,6 +1372,16 @@ onUnmounted(() => {
 :deep(.bio-key) {
   color: #000080;
   font-weight: bold;
+}
+
+:deep(.bio-language-row) {
+  display: grid;
+  grid-template-columns: minmax(12em, max-content) 1fr;
+  white-space: normal;
+}
+
+:deep(.bio-language-name) {
+  white-space: nowrap;
 }
 
 :deep(.bio-link) {

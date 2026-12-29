@@ -61,7 +61,7 @@ const emit = defineEmits<{
 
 .icons-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: 1fr;
   gap: 4px;
   padding: 8px;
 }

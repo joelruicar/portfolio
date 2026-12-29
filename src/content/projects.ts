@@ -1,7 +1,8 @@
 import cttIcon from '../assets/CTT.ico'
 import frigleamIcon from '../assets/frigleam.ico'
 import chessIcon from '../assets/chess.ico'
-import brushingImage from '../assets/brushing.png'
+import brushingIcon from '../assets/brushing_ico.png'
+import brushingImage from '../assets/brushing.jpeg'
 import cttImg from '../assets/CTT.png'
 import frigleamImg from '../assets/frigleam.png'
 import deskImg from '../assets/desk.jpg'
@@ -35,7 +36,7 @@ export const projectIcons: Record<string, string> = {
   portfolio: explorerIcon,
   ollama: promptIcon,
   chess: chessIcon,
-  brushing: brushingImage,
+  brushing: brushingIcon,
 }
 
 export const projectImages: Record<string, string | null> = {
@@ -155,7 +156,7 @@ const projects: Record<Locale, ProjectItem[]> = {
       highlights: [
         'Partidas locales',
         'Multijugador online',
-        'Binarios independientes',
+        'Ejecutables para Linux y Windows',
       ],
       tech: ['Python', 'Pygame', 'WebSockets', 'Docker'],
       githubUrl: 'https://github.com/joelruicar/Chess',
@@ -172,7 +173,7 @@ const projects: Record<Locale, ProjectItem[]> = {
       shortDesc:
         'Asistente de higiene dental con temporizador e historial de cepillado.',
       fullDesc:
-        'Aplicación móvil que ayuda a mantener una rutina de higiene dental con un temporizador de cepillado y un historial de sesiones. Desarrollada con React Native y Expo, con una función nativa de Android escrita en Kotlin para la vibración.',
+        'Aplicación móvil para ayudar a mantener una rutina de higiene dental.',
       highlights: [
         'Temporizador para acompañar el cepillado dental',
         'Historial de sesiones de cepillado',
@@ -281,7 +282,11 @@ const projects: Record<Locale, ProjectItem[]> = {
       statusText: 'Local & online',
       shortDesc: 'Local and multiplayer chess client.',
       fullDesc: 'Pygame client with local games and a Python WebSocket server.',
-      highlights: ['Local games', 'Online multiplayer', 'Standalone binaries'],
+      highlights: [
+        'Local games',
+        'Online multiplayer',
+        'Linux and Windows executables',
+      ],
       tech: ['Python', 'Pygame', 'WebSockets', 'Docker'],
       githubUrl: 'https://github.com/joelruicar/Chess',
       fileSize: '664 KB',
@@ -297,7 +302,7 @@ const projects: Record<Locale, ProjectItem[]> = {
       shortDesc:
         'Dental hygiene assistant with a brushing timer and session history.',
       fullDesc:
-        'A mobile app that supports a dental hygiene routine with a brushing timer and session history. Built with React Native and Expo, with a Kotlin-based native Android feature for vibration.',
+        'A mobile app that helps users maintain a dental hygiene routine.',
       highlights: [
         'Timer to guide a brushing session',
         'Brushing session history',
@@ -410,7 +415,7 @@ const projects: Record<Locale, ProjectItem[]> = {
       highlights: [
         'Lokale Partien',
         'Online-Multiplayer',
-        'Eigenständige Binärdateien',
+        'Ausführbare Dateien für Linux und Windows',
       ],
       tech: ['Python', 'Pygame', 'WebSockets', 'Docker'],
       githubUrl: 'https://github.com/joelruicar/Chess',
@@ -427,7 +432,7 @@ const projects: Record<Locale, ProjectItem[]> = {
       shortDesc:
         'Assistent für Zahnhygiene mit Putz-Timer und Sitzungsverlauf.',
       fullDesc:
-        'Eine mobile App zur Unterstützung der Zahnhygiene mit Putz-Timer und Sitzungsverlauf. Entwickelt mit React Native und Expo, mit einer nativen Android-Funktion für Vibration, implementiert in Kotlin.',
+        'Eine mobile App zur Unterstützung einer guten Zahnhygiene-Routine.',
       highlights: [
         'Timer als Begleitung beim Zähneputzen',
         'Verlauf der Putzsitzungen',

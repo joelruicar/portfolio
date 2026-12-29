@@ -5,7 +5,6 @@ import { useWindowsStore } from '../stores/windows'
 import StartMenu from './StartMenu.vue'
 import minesweeperIcon from '../assets/minesweeper.png'
 import promptIcon from '../assets/prompt.ico'
-import soundIcon from '../assets/sound.svg'
 import start from '../assets/start.ico'
 import linkedIcon from '../assets/linked.ico'
 import gitIcon from '../assets/git.ico'
@@ -189,7 +188,7 @@ onUnmounted(() => {
       </div>
     </div>
     <div class="tray">
-      <span class="clock"><img :src="soundIcon" alt="" />{{ time }}</span>
+      <span class="clock">{{ time }}</span>
     </div>
   </footer>
 </template>
@@ -322,6 +321,7 @@ onUnmounted(() => {
 .clock {
   font-size: 20px;
 }
+
 .language {
   position: relative;
   margin-left: auto;
@@ -453,9 +453,7 @@ onUnmounted(() => {
     padding: 0 4px;
   }
 
-  .clock {
-    font-size: 14px;
-  }
+ 
 }
 
 @media screen and (max-width: 420px) {

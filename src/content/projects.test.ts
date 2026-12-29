@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getProjects } from './projects'
+import { getProjects, projectIcons, projectImages } from './projects'
 
 describe('project ordering', () => {
   it.each(['es', 'en', 'de'] as const)(
@@ -31,7 +31,10 @@ describe('Brushing project content', () => {
         'TypeScript',
         'Kotlin (Android)',
       ])
-      expect(brushing?.fullDesc).toMatch(/history|historial|Verlauf/i)
+      expect(brushing?.fullDesc).not.toMatch(
+        /temporizador|historial|timer|history|verlauf|React Native|Kotlin/i
+      )
+      expect(projectIcons.brushing).not.toBe(projectImages.brushing)
     }
   )
 })

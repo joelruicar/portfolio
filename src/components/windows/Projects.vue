@@ -265,9 +265,7 @@ onUnmounted(() => {
       />
       <ProjectInspector
         :project="selectedProject"
-        :project-icon="projectIcons[selectedProject.id]"
         :project-image="projectImages[selectedProject.id]"
-        :fallback-icon="directoryIcon"
         :labels="{
           liveDemo: messages.projectsApp.actions.liveDemo,
           githubRepo: messages.projectsApp.actions.githubRepo,
@@ -641,183 +639,6 @@ onUnmounted(() => {
   word-break: break-word;
 }
 
-/* Right Pane: Inspector */
-.projects-inspector-pane {
-  flex: 1;
-  min-width: 0;
-  background: #f7f7f7;
-  overflow-y: auto;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  user-select: text;
-}
-
-.inspector-header {
-  border-bottom: 2px groove #dfdfdf;
-  padding-bottom: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.inspector-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.inspector-title-icon {
-  width: 22px;
-  height: 22px;
-  image-rendering: pixelated;
-  flex-shrink: 0;
-}
-
-.inspector-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: bold;
-  color: #000080;
-}
-
-.inspector-category {
-  font-size: 11.5px;
-  color: #555;
-}
-
-/* Visual Preview Box */
-.inspector-preview-box {
-  background: #ffffff;
-  border: 2px solid;
-  border-color: #808080 #fff #fff #808080;
-  box-shadow: inset 1px 1px 0 #000;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 160px;
-  max-height: 280px;
-  overflow: hidden;
-}
-
-.image-preview-wrapper {
-  width: 100%;
-  height: 100%;
-  max-height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #ececec;
-}
-
-.project-preview-img {
-  max-width: 100%;
-  max-height: 260px;
-  object-fit: contain;
-  display: block;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.generic-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: #777;
-  font-size: 12px;
-}
-
-.generic-icon {
-  width: 32px;
-  height: 32px;
-}
-
-/* Description & Content */
-.inspector-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.inspector-desc {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #1a1a1a;
-}
-
-.inspector-highlights {
-  background: #fbfbfb;
-  border: 1px solid #dcdcdc;
-  padding: 8px 10px;
-}
-
-.highlights-heading {
-  font-size: 11px;
-  font-weight: bold;
-  color: #000080;
-  margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.highlights-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: #333;
-}
-
-.highlights-list li {
-  list-style-type: square;
-}
-
-/* Tech Chips */
-.inspector-tech-section {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tech-label {
-  font-size: 11px;
-  font-weight: bold;
-  color: #404040;
-  text-transform: uppercase;
-}
-
-.tech-chips-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.tech-chip {
-  padding: 1px 6px;
-  background: #ececec;
-  border: 1px solid;
-  border-color: #808080 #fff #fff #808080;
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
-  color: #000080;
-  font-weight: bold;
-}
-
-/* Action Buttons Bar */
-.inspector-actions-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-top: 6px;
-  border-top: 1px dashed #d0d0d0;
-  flex-wrap: wrap;
-}
-
 .retro-btn {
   display: inline-flex;
   align-items: center;
@@ -851,27 +672,6 @@ onUnmounted(() => {
 .retro-btn--primary:hover {
   background: #0010a0;
   color: #ffffff;
-}
-
-.retro-btn--disabled {
-  background: #e0e0e0;
-  color: #555;
-  border-color: #808080;
-  box-shadow: none;
-  cursor: default;
-}
-
-.retro-btn--local {
-  background: #eef7ee;
-  color: #065f46;
-  border-color: #6ee7b7 #047857 #047857 #6ee7b7;
-  font-weight: 600;
-}
-
-.btn-git-icon {
-  width: 14px;
-  height: 14px;
-  image-rendering: pixelated;
 }
 
 /* -------------------------------------------------------------
@@ -1048,24 +848,6 @@ onUnmounted(() => {
   .project-item-card {
     min-width: 130px;
     padding: 4px 6px;
-  }
-
-  .projects-inspector-pane {
-    padding: 8px 10px;
-  }
-
-  .inspector-preview-box {
-    min-height: 130px;
-    max-height: 190px;
-  }
-
-  .inspector-actions-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .inspector-actions-bar .retro-btn {
-    justify-content: center;
   }
 }
 </style>

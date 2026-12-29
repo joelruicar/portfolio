@@ -27,19 +27,19 @@ const documentMetadata: Record<
   { title: string; description: string; ogLocale: string }
 > = {
   es: {
-    title: 'Joel Ruiz Carrillo | Desarrollador de software',
+    title: 'Joel Ruiz Carrillo',
     description:
       'Portfolio de Joel Ruiz Carrillo, desarrollador de software especializado en aplicaciones web y soluciones multiplataforma.',
     ogLocale: 'es_ES',
   },
   en: {
-    title: 'Joel Ruiz Carrillo | Software Developer',
+    title: 'Joel Ruiz Carrillo',
     description:
       'Portfolio of Joel Ruiz Carrillo, a software developer specialized in web applications and cross-platform solutions.',
     ogLocale: 'en_US',
   },
   de: {
-    title: 'Joel Ruiz Carrillo | Softwareentwickler',
+    title: 'Joel Ruiz Carrillo',
     description:
       'Portfolio von Joel Ruiz Carrillo, Softwareentwickler mit Schwerpunkt auf Webanwendungen und plattformübergreifende Lösungen.',
     ogLocale: 'de_DE',
