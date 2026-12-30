@@ -9,6 +9,8 @@ defineProps<{
     liveDemo: string
     githubRepo: string
     localBadge: string
+    highlights: string
+    techStack: string
   }
 }>()
 </script>
@@ -35,7 +37,7 @@ defineProps<{
     <div class="inspector-body">
       <p class="inspector-desc">{{ project.fullDesc }}</p>
       <div class="inspector-highlights">
-        <div class="highlights-heading">Aspectos destacados:</div>
+        <div class="highlights-heading">{{ labels.highlights }}</div>
         <ul class="highlights-list">
           <li v-for="(highlight, index) in project.highlights" :key="index">
             {{ highlight }}
@@ -43,7 +45,7 @@ defineProps<{
         </ul>
       </div>
       <div class="inspector-tech-section">
-        <span class="tech-label">Stack tecnológico:</span>
+        <span class="tech-label">{{ labels.techStack }}</span>
         <div class="tech-chips-list">
           <span
             v-for="technology in project.tech"

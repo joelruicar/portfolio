@@ -254,6 +254,10 @@ I focus on full-stack development, prioritizing code quality, performance, and u
       selectedCount: '1 object selected',
       fileSystem: 'FAT32 File System',
     },
+    inspector: {
+      highlights: 'Highlights:',
+      techStack: 'Tech stack:',
+    },
     actions: {
       liveDemo: 'Live Demo ↗',
       githubRepo: 'GitHub Repo ↗',

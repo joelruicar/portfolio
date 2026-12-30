@@ -270,6 +270,8 @@ onUnmounted(() => {
           liveDemo: messages.projectsApp.actions.liveDemo,
           githubRepo: messages.projectsApp.actions.githubRepo,
           localBadge: messages.projectsApp.actions.localBadge,
+          highlights: messages.projectsApp.inspector.highlights,
+          techStack: messages.projectsApp.inspector.techStack,
         }"
       />
     </main>
@@ -280,7 +282,9 @@ onUnmounted(() => {
         {{ messages.projectsApp.status.itemsCount }}
       </div>
       <div class="status-cell status-cell--selected">
-        1 seleccionado ({{ selectedProject.fileSize }})
+        {{ messages.projectsApp.status.selectedCount }} ({{
+          selectedProject.fileSize
+        }})
       </div>
       <div class="status-cell status-cell--fs">
         {{ messages.projectsApp.status.fileSystem }}

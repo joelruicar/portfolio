@@ -251,6 +251,10 @@ Mein Fokus liegt auf der Full-Stack-Entwicklung, wobei Codequalität, Performanc
       selectedCount: '1 Objekt ausgewählt',
       fileSystem: 'FAT32-Dateisystem',
     },
+    inspector: {
+      highlights: 'Highlights:',
+      techStack: 'Technologien:',
+    },
     actions: {
       liveDemo: 'Live-Demo ↗',
       githubRepo: 'GitHub-Repo ↗',

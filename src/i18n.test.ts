@@ -36,4 +36,32 @@ describe('useI18n', () => {
         ?.content
     ).toBe('en_US')
   })
+
+  it.each([
+    [
+      'es',
+      'Aspectos destacados:',
+      'Stack tecnológico:',
+      '1 objeto seleccionado',
+    ],
+    ['en', 'Highlights:', 'Tech stack:', '1 object selected'],
+    ['de', 'Highlights:', 'Technologien:', '1 Objekt ausgewählt'],
+  ] as const)(
+    'localizes project inspector labels in %s',
+    (locale, highlights, techStack, selectedCount) => {
+      const i18n = useI18n()
+
+      i18n.setLocale(locale)
+
+      expect(i18n.messages.value.projectsApp.inspector.highlights).toBe(
+        highlights
+      )
+      expect(i18n.messages.value.projectsApp.inspector.techStack).toBe(
+        techStack
+      )
+      expect(i18n.messages.value.projectsApp.status.selectedCount).toBe(
+        selectedCount
+      )
+    }
+  )
 })

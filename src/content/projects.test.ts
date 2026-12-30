@@ -38,3 +38,46 @@ describe('Brushing project content', () => {
     }
   )
 })
+
+describe('project content', () => {
+  it.each(['es', 'en', 'de'] as const)(
+    'keeps CloudTrail-Tracker highlights separate from its tech stack in %s',
+    (locale) => {
+      const ctt = getProjects(locale).find((project) => project.id === 'ctt')
+
+      expect(ctt).toBeDefined()
+      if (!ctt) return
+
+      expect(ctt.highlights).toHaveLength(3)
+      expect(
+        ctt.highlights.some((highlight) =>
+          ctt.tech.some((technology) => highlight.includes(technology))
+        )
+      ).toBe(false)
+    }
+  )
+
+  it.each(['es', 'en', 'de'] as const)(
+    'keeps Ollama Web Chat capabilities separate from its tech stack in %s',
+    (locale) => {
+      const ollama = getProjects(locale).find(
+        (project) => project.id === 'ollama'
+      )
+
+      expect(ollama).toBeDefined()
+      if (!ollama) return
+
+      expect(ollama.highlights).toHaveLength(3)
+      expect(
+        ollama.highlights.some((highlight) =>
+          ollama.tech.some((technology) => highlight.includes(technology))
+        )
+      ).toBe(false)
+      expect(
+        [ollama.shortDesc, ollama.fullDesc].some((description) =>
+          ollama.tech.some((technology) => description.includes(technology))
+        )
+      ).toBe(false)
+    }
+  )
+})

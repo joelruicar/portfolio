@@ -155,6 +155,10 @@ export type ProjectsTranslation = {
     selectedCount: string
     fileSystem: string
   }
+  inspector: {
+    highlights: string
+    techStack: string
+  }
   actions: {
     liveDemo: string
     githubRepo: string

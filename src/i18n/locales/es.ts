@@ -256,6 +256,10 @@ Me especializo en el desarrollo full-stack, con foco en crear aplicaciones de al
       selectedCount: '1 objeto seleccionado',
       fileSystem: 'Sistema FAT32',
     },
+    inspector: {
+      highlights: 'Aspectos destacados:',
+      techStack: 'Stack tecnológico:',
+    },
     actions: {
       liveDemo: 'Demo en vivo ↗',
       githubRepo: 'Código en GitHub ↗',
