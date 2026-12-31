@@ -32,7 +32,7 @@ export const skillsContent: Record<Locale, SkillItem[]> = {
     { title: 'Sistemas', desc: 'Git • Linux • Bash • n8n', color: '#f9a9fb' },
     {
       title: 'Bases de datos',
-      desc: 'MySQL • SQLite • Diseño de esquemas relacionales',
+      desc: 'MySQL • SQLite',
       color: '#00758f',
     },
     { title: 'CMS', desc: 'WordPress • Drupal', color: '#ff9800' },
@@ -62,7 +62,7 @@ export const skillsContent: Record<Locale, SkillItem[]> = {
     { title: 'Systems', desc: 'Git • Linux • Bash • n8n', color: '#f9a9fb' },
     {
       title: 'Databases',
-      desc: 'MySQL • SQLite • Relational Schema Designs',
+      desc: 'MySQL • SQLite',
       color: '#00758f',
     },
     { title: 'CMS', desc: 'WordPress • Drupal', color: '#ff9800' },
@@ -92,7 +92,7 @@ export const skillsContent: Record<Locale, SkillItem[]> = {
     { title: 'Systeme', desc: 'Git • Linux • Bash • n8n', color: '#f9a9fb' },
     {
       title: 'Datenbanken',
-      desc: 'MySQL • SQLite • Relationale Schemadesigns',
+      desc: 'MySQL • SQLite',
       color: '#00758f',
     },
     { title: 'CMS', desc: 'WordPress • Drupal', color: '#ff9800' },

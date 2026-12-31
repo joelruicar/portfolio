@@ -209,7 +209,6 @@ I focus on full-stack development, prioritizing code quality, performance, and u
   },
   cv: {
     headerTitle: 'WORK EXPERIENCE',
-    headerSubtitle: 'Joel Ruiz • Software Engineer & Web Developer',
     downloadPdfBtn: 'Download CV (PDF)',
     downloadPdfNote:
       'Official Curriculum Vitae in PDF format, directly downloadable.',

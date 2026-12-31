@@ -205,7 +205,6 @@ Mein Fokus liegt auf der Full-Stack-Entwicklung, wobei Codequalität, Performanc
   },
   cv: {
     headerTitle: 'BERUFSERFAHRUNG',
-    headerSubtitle: 'Joel Ruiz • Software-Ingenieur & Webentwickler',
     downloadPdfBtn: 'Lebenslauf herunterladen (PDF)',
     downloadPdfNote:
       'Offizieller Lebenslauf im PDF-Format, direkt herunterladbar.',

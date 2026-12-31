@@ -111,7 +111,6 @@ export type NotepadTranslation = {
 
 export type CvTranslation = {
   headerTitle: string
-  headerSubtitle: string
   downloadPdfBtn: string
   downloadPdfNote: string
   openPdfBtn: string

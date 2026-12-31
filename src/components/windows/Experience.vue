@@ -17,7 +17,6 @@ const experience = computed(() => profileContent[locale.value].experience)
         <img :src="contactIcon" alt="Experiencia" class="cv-header__icon" />
         <div class="cv-header__titles">
           <h2 class="cv-header__title">{{ messages.cv.headerTitle }}</h2>
-          <p class="cv-header__subtitle">{{ messages.cv.headerSubtitle }}</p>
         </div>
       </div>
 
@@ -96,12 +95,6 @@ const experience = computed(() => profileContent[locale.value].experience)
   font-weight: bold;
   color: #000080;
   letter-spacing: 0.5px;
-}
-
-.cv-header__subtitle {
-  margin: 0;
-  font-size: 12px;
-  color: #404040;
 }
 
 .cv-header__actions {

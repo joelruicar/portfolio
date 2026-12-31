@@ -210,7 +210,6 @@ Me especializo en el desarrollo full-stack, con foco en crear aplicaciones de al
   },
   cv: {
     headerTitle: 'EXPERIENCIA LABORAL',
-    headerSubtitle: 'Joel Ruiz • Ingeniero de Software & Desarrollador Web',
     downloadPdfBtn: 'Descargar CV (PDF)',
     downloadPdfNote:
       'Currículum Vitae oficial en formato PDF descargable directamente.',
